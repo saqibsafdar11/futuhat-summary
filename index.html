@@ -2032,6 +2032,8 @@ body {
 
 /* Plain-English study help: hover, focus or tap an underlined term. */
 .study-tip-term{cursor:help;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:#647f99;text-underline-offset:.18em}.study-tip-term:focus-visible,.study-tip-svg:focus-visible{outline:2px solid #4286bd;outline-offset:3px}.study-tip-svg{cursor:help;text-decoration:underline dotted}#study-help-tooltip{position:fixed;z-index:99999;max-width:min(360px,calc(100vw - 20px));padding:12px 15px;color:#fff;background:#172b3d;border:1px solid #7a9bb4;border-radius:10px;box-shadow:0 6px 24px #0004;font:15px/1.5 system-ui,sans-serif;pointer-events:none;white-space:normal;text-align:left}#study-help-tooltip[hidden]{display:none}
+
+.study-notes-toggle{display:inline-flex;gap:6px;align-items:center;font:500 13px system-ui,sans-serif;white-space:nowrap;cursor:pointer}.study-notes-toggle input{accent-color:#3979a7}.study-notes-off .study-tip-term,.study-notes-off .study-tip-svg{cursor:inherit;text-decoration:none}.study-notes-off #study-help-tooltip{display:none!important}@media print{.study-notes-toggle,#study-help-tooltip{display:none!important}.study-tip-term,.study-tip-svg{text-decoration:none!important}}
 </style>
 </head>
 <body>
@@ -2048,6 +2050,7 @@ body {
 <div class="header-actions">
 <button class="btn" id="btn-print-current" type="button">Print Current Tab</button>
 <button class="btn btn--primary" id="btn-print-all" type="button">Print All 11 Tabs</button>
+<label class="study-notes-toggle"><input type="checkbox" id="study-notes-enabled" autocomplete="off"> Hover notes</label>
 </div>
 </header>
 <div class="tablist-wrap">
@@ -5069,8 +5072,12 @@ def _now_utc() -&gt; str:
     }
   });
   function close(){if(active)active.removeAttribute('aria-describedby');active=null;pinned=false;tip.hidden=true;}
-  function show(el){if(!el||!el.dataset.studyTip)return;if(active&&active!==el)active.removeAttribute('aria-describedby');active=el;tip.textContent=el.dataset.studyTip;tip.hidden=false;el.setAttribute('aria-describedby',tip.id);const r=el.getBoundingClientRect(), box=tip.getBoundingClientRect(); const left=Math.max(10,Math.min(r.left,window.innerWidth-box.width-10));let top=r.bottom+9;if(top+box.height>window.innerHeight-10)top=Math.max(10,r.top-box.height-9);tip.style.left=left+'px';tip.style.top=top+'px';}
-  const target=e=>e.target.closest&&e.target.closest('[data-study-tip]');
+  const toggle=document.getElementById('study-notes-enabled');
+  let enabled=false;
+  function setEnabled(value){enabled=!!value;document.body.classList.toggle('study-notes-off',!enabled);if(!enabled)close();for(const el of document.querySelectorAll('[data-study-tip]')){if(enabled)el.setAttribute('tabindex','0');else el.removeAttribute('tabindex');}}
+  if(toggle){toggle.checked=false;toggle.addEventListener('change',()=>setEnabled(toggle.checked));}setEnabled(false);
+  function show(el){if(!enabled||!el||!el.dataset.studyTip)return;if(active&&active!==el)active.removeAttribute('aria-describedby');active=el;tip.textContent=el.dataset.studyTip;tip.hidden=false;el.setAttribute('aria-describedby',tip.id);const r=el.getBoundingClientRect(), box=tip.getBoundingClientRect(); const left=Math.max(10,Math.min(r.left,window.innerWidth-box.width-10));let top=r.bottom+9;if(top+box.height>window.innerHeight-10)top=Math.max(10,r.top-box.height-9);tip.style.left=left+'px';tip.style.top=top+'px';}
+  const target=e=>enabled&&e.target.closest&&e.target.closest('[data-study-tip]');
   document.addEventListener('pointerover',e=>{const el=target(e);if(el&&!pinned&&e.pointerType!=='touch')show(el);});
   document.addEventListener('pointerout',e=>{const el=target(e);if(!pinned&&el===active&&(!e.relatedTarget||!el.contains(e.relatedTarget)))close();});
   document.addEventListener('focusin',e=>{const el=target(e);if(el)show(el);});
