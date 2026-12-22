@@ -2029,6 +2029,9 @@ body {
     break-before: page;
   }
 }
+
+/* Plain-English study help: hover, focus or tap an underlined term. */
+.study-tip-term{cursor:help;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:#647f99;text-underline-offset:.18em}.study-tip-term:focus-visible,.study-tip-svg:focus-visible{outline:2px solid #4286bd;outline-offset:3px}.study-tip-svg{cursor:help;text-decoration:underline dotted}#study-help-tooltip{position:fixed;z-index:99999;max-width:min(360px,calc(100vw - 20px));padding:12px 15px;color:#fff;background:#172b3d;border:1px solid #7a9bb4;border-radius:10px;box-shadow:0 6px 24px #0004;font:15px/1.5 system-ui,sans-serif;pointer-events:none;white-space:normal;text-align:left}#study-help-tooltip[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -5028,6 +5031,53 @@ def _now_utc() -&gt; str:
       }
     });
   });
+})();
+</script>
+<script id="study-tooltip-script">
+(() => {
+  const terms = {"CRC risk dial":"Conformal Risk Control: a threshold calibrated on examples to decide how cautious automatic acceptance should be. Stricter means fewer wrong automatic decisions but more referrals.","CRC dial":"Conformal Risk Control: the system calibrates a risk threshold on labelled examples rather than retraining a neural network. A stricter threshold refers more uncertain cases.","Conformal Risk Control":"A statistical method for choosing an acceptance threshold from calibration examples. It balances wrong automatic decisions against how many cases are referred.","CRC":"Conformal Risk Control: calibrate a threshold to balance automatic acceptance and risk. It is not another neural model.","HTR":"Handwritten Text Recognition: converting the writing in a manuscript image into digital text.","CER":"Character Error Rate: the number of character edits needed to match the reference, divided by reference length. Lower is better.","WER":"Word Error Rate: the number of word edits needed to match the reference, divided by reference word count. Lower is better.","Minimum Bayes Risk":"Choose the candidate reading with the lowest weighted disagreement across the three readers. This is a selection rule, not proof of correctness.","MBR":"Minimum Bayes Risk: select the candidate that disagrees least with the three readers, taking their weights into account.","RI-4":"The specialist handwriting reader trained on the Konya autograph, identified by the project’s RI version name. It is the reader adapted by the frequent update loop.","CRNN":"Convolutional Recurrent Neural Network: a specialist model that recognises sequences of characters from handwriting images.","CTC":"Connectionist Temporal Classification: a training method for learning character sequences without manually aligning every character to its exact image position.","5-gram LM":"A language model using sequences of five tokens or characters to help choose likely readings. This can help decoding but can introduce language bias.","VLMs":"Vision-language models: models that process images and text. The two larger readers were adapted, then kept stable during frequent CRNN updates.","VLM":"Vision-language model: a model that reads images and produces text.","LoRA":"Low-Rank Adaptation: train a small set of extra parameters while keeping the main model frozen. In the original MARL experiment all four roles share one adapter.","MARL":"Multi-Agent Reinforcement Learning: four specialist roles see different evidence, earn individual credit, and learn using one shared adapter.","GRPO":"Group Relative Policy Optimization: compare the rewards of sampled attempts within the same role and round, then favour better-rewarded behaviour in the shared adapter.","policy-gradient":"Reinforcement learning that changes a model’s decision-making parameters using rewards, rather than simply copying a fixed answer.","policy":"The learned way a model decides what to say or vote for. The reward rule scores the behaviour; training updates the policy.","Jensen–Shannon divergence":"Measures how different two probability distributions are. A belief shift can show a clue influenced the decision; it does not prove that the new belief is true.","Jensen-Shannon":"Measures how much the probabilities over candidate readings changed. A larger change is not necessarily a change toward the correct reading.","split-clue":"A controlled test in which the specialists receive different pieces of evidence; they must use the right clue despite misleading majority agreement.","HiddenBench":"A controlled hidden-information benchmark: agents must share and use private clues rather than follow the majority.","Dissent-Veto":"A separate programmed safeguard: a justified ink or hard-rule objection can stop an unsupported 3-to-1 majority and refer the case.","Zero-Play":"A separate checker searches and scores alternative readings, prioritising the ink and rules. It can abstain rather than force an answer.","PUCT":"A search rule used in tree exploration to balance promising candidates with alternatives that have not been explored much.","MCTS":"Monte Carlo Tree Search: explore candidate branches and estimate which is best. Compare with direct scoring at the same compute budget.","AlphaZero":"An inspiration for the search design. Unlike a board game, manuscript readings do not have an automatic known winner.","RSI":"Recursive Self-Improvement: choose sufficiently verified new examples, train a candidate reader, compare with the old version, and promote or roll back.","Coach M4":"A monitor and rollback mechanism: compare the candidate checkpoint with the earlier one and keep it only if the stated safety checks pass.","Arm V":"The verified self-training arm: new manuscript examples must pass the admission checks before training.","Arm N":"The naive comparison arm: retraining without the full verification filter. Use it as a control to test the importance of the gate.","plateau":"A stretch where further training gives little measurable improvement. This can justify freezing rather than automatically retraining.","silent wrong":"An incorrect reading that is automatically accepted instead of being referred. Zero observed on a sample is not a guarantee of zero future errors.","abstention":"The system chooses not to decide automatically, sending the uncertain case for further review. This can reduce wrong answers without raising the number of correct answers.","calibration":"Use labelled examples to choose a threshold or compare predicted confidence to observed outcomes. Calibration is different from training model weights.","cosine similarity":"A measure of how similar two vectors point in direction. Semantic similarity is an estimate, not manuscript authenticity or theological significance.","SHA-256":"A digital fingerprint that identifies the exact frozen file. It does not prove the contents are correct or never leaked.","folio":"A manuscript leaf: each folio has a front (recto) and back (verso).","AUGRC":"A risk-versus-coverage summary: lower means a better balance between errors and the proportion of decisions accepted. It is not manuscript accuracy.","26B":"A roughly 26-billion-parameter Gemma model. The reported 93.3% run is a single A/B adjudicator against project labels, not the four-agent experiment."};
+  const byLower = Object.fromEntries(Object.entries(terms).map(([k,v])=>[k.toLowerCase(),v]));
+  const pattern = Object.keys(terms).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\</body>')).join('|');
+  const regex = new RegExp('(?<![\\p{L}\\p{N}_])(?:'+pattern+')(?![\\p{L}\\p{N}_])','giu');
+  const tip=document.createElement('div');tip.id='study-help-tooltip';tip.setAttribute('role','tooltip');tip.hidden=true;
+  document.body.appendChild(tip);
+  let active=null, pinned=false;
+  const panels=[...document.querySelectorAll('section[id^="panel-"]')];
+  panels.forEach(panel=>{
+    const seen=new Map(), walker=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walker.nextNode()) nodes.push(walker.currentNode);
+    for(const node of nodes){
+      const el=node.parentElement;
+      if(!el||el.closest('script,style,svg,math,pre,code,textarea,button,a,summary,[data-study-tip],.sr-only,.latex-eq'))continue;
+      const matches=[...node.textContent.matchAll(regex)];
+      if(!matches.length)continue;
+      let pos=0;const frag=document.createDocumentFragment();let replaced=false;
+      for(const m of matches){
+        const k=m[0].toLowerCase(), count=seen.get(k)||0;
+        if(count>=2)continue;
+        frag.append(document.createTextNode(node.textContent.slice(pos,m.index)));
+        const span=document.createElement('span');span.className='study-tip-term';span.tabIndex=0;span.textContent=m[0];span.dataset.studyTip=byLower[k];span.setAttribute('aria-label',m[0]+': '+byLower[k]);frag.append(span);
+        pos=m.index+m[0].length;seen.set(k,count+1);replaced=true;
+      }
+      if(replaced){frag.append(document.createTextNode(node.textContent.slice(pos)));node.replaceWith(frag);}
+    }
+    // Tuning labels inside SVG diagrams can also receive focus/hover help.
+    for(const label of panel.querySelectorAll('svg text')){
+      const matched=[...label.textContent.matchAll(regex)];if(!matched.length)continue;
+      const m=matched.find(x=>/crc.*dial/i.test(x[0]))||matched[0];
+      label.classList.add('study-tip-svg');label.dataset.studyTip=byLower[m[0].toLowerCase()];label.setAttribute('tabindex','0');label.setAttribute('aria-label',label.textContent+': '+label.dataset.studyTip);
+    }
+  });
+  function close(){if(active)active.removeAttribute('aria-describedby');active=null;pinned=false;tip.hidden=true;}
+  function show(el){if(!el||!el.dataset.studyTip)return;if(active&&active!==el)active.removeAttribute('aria-describedby');active=el;tip.textContent=el.dataset.studyTip;tip.hidden=false;el.setAttribute('aria-describedby',tip.id);const r=el.getBoundingClientRect(), box=tip.getBoundingClientRect(); const left=Math.max(10,Math.min(r.left,window.innerWidth-box.width-10));let top=r.bottom+9;if(top+box.height>window.innerHeight-10)top=Math.max(10,r.top-box.height-9);tip.style.left=left+'px';tip.style.top=top+'px';}
+  const target=e=>e.target.closest&&e.target.closest('[data-study-tip]');
+  document.addEventListener('pointerover',e=>{const el=target(e);if(el&&!pinned&&e.pointerType!=='touch')show(el);});
+  document.addEventListener('pointerout',e=>{const el=target(e);if(!pinned&&el===active&&(!e.relatedTarget||!el.contains(e.relatedTarget)))close();});
+  document.addEventListener('focusin',e=>{const el=target(e);if(el)show(el);});
+  document.addEventListener('focusout',e=>{const el=target(e);if(el===active&&!pinned)close();});
+  document.addEventListener('click',e=>{const el=target(e);if(!el){close();return;}if(active===el&&pinned){close();return;}pinned=true;show(el);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();return;}const el=target(e);if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(active===el&&pinned)close();else{pinned=true;show(el);}}});
+  addEventListener('scroll',()=>{if(active)close();},true);addEventListener('resize',()=>{if(active)close();});
 })();
 </script>
 </body>
