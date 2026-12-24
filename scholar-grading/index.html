@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Scholar Grading Portal — al-Futūḥāt al-Makkiyya (Bābs 69–70, n=150)</title>
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --subtle: #faf8f3;
+    --ink: #17191f;
+    --muted: #525965;
+    --accent: #1d4e89;
+    --accent-hover: #163d6c;
+    --accent-soft: #eef4fb;
+    --emerald: #16503c;
+    --emerald-soft: #eaf5ef;
+    --amber: #8a4b08;
+    --amber-soft: #fdf4e5;
+    --crimson: #8c2323;
+    --crimson-soft: #fbecec;
+    --border: #d8d3c8;
+    --border-strong: #b9b2a2;
+    --radius: 12px;
+    --shadow: 0 4px 18px rgb(15 23 42 / 0.06);
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    --font-ar: "Amiri", "Geeza Pro", "Noto Naskh Arabic", "Times New Roman", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .shell {
+    max-inline-size: 1020px;
+    margin-inline: auto;
+    padding: 1.25rem clamp(0.85rem, 2.5vw, 1.75rem) 4rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(1.1rem, 2.5vw, 1.6rem);
+    margin-block-end: 1rem;
+  }
+  .eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+    line-height: 1.24;
+  }
+  h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+  .lead { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .seal-badge {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block-start: 0.85rem;
+    padding: 0.38rem 0.7rem;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    border: 1px solid #b8d8c8;
+    color: var(--emerald);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .seal-badge code {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    background: rgb(255 255 255 / 0.75);
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+  }
+
+  /* Forms */
+  .field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.28rem;
+    margin-block-end: 1.1rem;
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+  .hint { font-size: 0.82rem; color: var(--muted); margin: 0; }
+  .err { font-size: 0.82rem; color: var(--crimson); font-weight: 600; margin: 0; min-height: 1.1em; }
+  input[type="text"], input[type="email"], textarea, select {
+    font: inherit;
+    font-size: max(1rem, 1em);
+    padding: 0.72rem 0.85rem;
+    min-height: 48px;
+    border: 1.5px solid #767676;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    width: 100%;
+  }
+  textarea { min-height: 82px; resize: vertical; }
+  input:user-invalid, textarea:user-invalid {
+    border-color: var(--crimson);
+    background: var(--crimson-soft);
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.55rem 1.05rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--subtle); }
+  .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn--primary:hover { background: var(--accent-hover); }
+  .btn--emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .btn--emerald:hover { background: #0f3b2b; }
+  .btn--danger { color: var(--crimson); border-color: #d9a7a7; }
+  .btn--small { min-height: 36px; padding: 0.32rem 0.72rem; font-size: 0.84rem; }
+
+  .notice {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    border-inline-start: 4px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin-block-start: 0.85rem;
+  }
+  .notice--warn { border-inline-start-color: var(--amber); background: var(--amber-soft); }
+
+  /* Workspace header & progress */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .scholar-pill {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .scholar-pill strong { color: var(--ink); }
+  .progress-wrap { margin-block: 0.85rem 0.4rem; }
+  .progress-track {
+    height: 10px;
+    border-radius: 999px;
+    background: #e7e3d8;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--emerald);
+    width: 0%;
+    transition: width 180ms ease;
+  }
+  .stats-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Filter tabs */
+  .tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-block: 0.75rem 0.25rem;
+  }
+  .tablist [role="tab"] {
+    min-height: 38px;
+    padding: 0.35rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tablist [role="tab"][aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Active grading locus card */
+  .locus-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding-block-end: 0.8rem;
+    border-block-end: 1px solid var(--border);
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .locus-id {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+  }
+  .folio-box {
+    margin-block: 0.9rem;
+    padding: 0.8rem 1rem;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+  }
+  .ar {
+    font-family: var(--font-ar);
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-size: 1.55rem;
+    line-height: 1.8;
+  }
+  .ar-inline {
+    font-family: var(--font-ar);
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-size: 1.25rem;
+  }
+  .context-box {
+    margin-block: 0.85rem;
+    padding: 0.85rem 1.05rem;
+    background: #fcfbf7;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .context-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-block-end: 0.25rem;
+  }
+
+  /* Radio options fieldset */
+  fieldset.choice-group {
+    border: 0;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+  fieldset.choice-group > legend {
+    font-weight: 700;
+    font-size: 0.96rem;
+    margin-block-end: 0.65rem;
+    padding: 0;
+  }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+  .opt-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.95rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 120ms ease, background 120ms ease;
+    min-height: 98px;
+  }
+  .opt-card:hover { border-color: var(--accent); background: #fafcff; }
+  .opt-card input[type="radio"] {
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline-end: 0.85rem;
+    inline-size: 1.2rem;
+    block-size: 1.2rem;
+    accent-color: var(--accent);
+    margin: 0;
+  }
+  .opt-card:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .opt-card--other:has(input:checked) {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+  }
+  .opt-card--abstain:has(input:checked) {
+    border-color: var(--muted);
+    background: #efede7;
+  }
+  .opt-head {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding-inline-end: 1.8rem;
+  }
+  .opt-reading {
+    font-family: var(--font-ar);
+    direction: rtl;
+    unicode-bidi: isolate;
+    font-size: 1.65rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .opt-reading--tag {
+    font-family: var(--font-mono);
+    direction: ltr;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-soft);
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    align-self: flex-start;
+  }
+  .opt-sub { font-size: 0.8rem; color: var(--muted); }
+  .kbd {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.06rem 0.34rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    background: var(--subtle);
+    color: var(--ink);
+    margin-inline-start: 0.25rem;
+  }
+
+  /* Compact jump grid */
+  .jump-wrap {
+    margin-block-start: 1rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid var(--border);
+  }
+  .jump-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+    max-block-size: 140px;
+    overflow-y: auto;
+    padding: 0.2rem 0;
+  }
+  .jbtn {
+    min-inline-size: 32px;
+    min-block-size: 28px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .jbtn--done-a, .jbtn--done-b { background: var(--emerald-soft); border-color: #8cc4aa; color: var(--emerald); font-weight: 700; }
+  .jbtn--done-other { background: var(--amber-soft); border-color: #dbb170; color: var(--amber); font-weight: 700; }
+  .jbtn--done-abstain { background: #e8e5dc; border-color: #b7b1a1; color: #3c3a33; font-weight: 700; }
+  .jbtn--current { outline: 2.5px solid var(--accent); outline-offset: 1px; font-weight: 800; }
+
+  .hidden { display: none !important; }
+  .sr-only {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.85rem;
+  }
+  .table-wrap { overflow-x: auto; }
+  table.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  table.summary-table th, table.summary-table td {
+    text-align: start;
+    padding: 0.5rem 0.65rem;
+    border-block-end: 1px solid var(--border);
+  }
+  table.summary-table th { background: var(--subtle); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <header class="card">
+    <p class="eyebrow">University of Leeds · OCOM5300M Dissertation · External Blind Evaluation</p>
+    <h1>Blind Scholar Grading Portal — <em>al-Futūḥāt al-Makkiyya</em> (Bābs 69–70)</h1>
+    <p class="lead">
+      Independent, blinded philological assessment of <strong>150 SHA-256-locked loci</strong>
+      (111 in Bāb 69 · 39 in Bāb 70) from the 1238 CE Konya autograph tradition
+      (Evkaf Müzesi 1850–1853). No model predictions, votes, or confidence scores appear anywhere in this portal.
+    </p>
+    <div class="seal-badge">
+      <span>🔒 Blind Packet SHA-256 Verified:</span>
+      <code id="sha-display"></code>
+    </div>
+  </header>
+
+  <!-- VIEW 1: SCHOLAR EMAIL SIGN-IN -->
+  <section id="view-signin" class="card" aria-labelledby="signin-heading">
+    <h2 id="signin-heading">Scholar Sign-In</h2>
+    <p class="lead">Sign in with your email address to start a private, autosaved grading session or resume where you left off.</p>
+
+    <form id="signin-form" aria-labelledby="signin-heading" novalidate style="margin-block-start:1rem; max-inline-size:620px;">
+      <div class="grid-2">
+        <div class="field">
+          <label for="scholar-name">Full name <span aria-hidden="true">*</span></label>
+          <input id="scholar-name" name="scholar_name" type="text" autocomplete="name" required placeholder="e.g. Dr. Amina Al-Khatib">
+          <span class="err" id="err-name" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="scholar-email">Email address <span aria-hidden="true">*</span></label>
+          <input id="scholar-email" name="scholar_email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required placeholder="scholar@university.ac.uk">
+          <span class="err" id="err-email" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="scholar-affil">Affiliation / expertise (optional)</label>
+        <input id="scholar-affil" name="scholar_affil" type="text" autocomplete="organization" placeholder="e.g. Classical Arabic Philology · Ibn ʿArabī Studies">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--primary" type="submit">Sign In &amp; Open Blind Packet (150 Loci)</button>
+        <button class="btn" id="btn-import-trigger" type="button">Resume from Saved JSON/CSV</button>
+        <input id="import-file" type="file" accept=".json,.csv" class="sr-only">
+      </div>
+    </form>
+
+    <div class="notice">
+      <strong>Privacy &amp; Blinding Protocol:</strong> Your judgments are stored privately inside your browser keyed to your email address (no passwords, no third-party trackers, and <em>zero</em> answer key included on this page). When finished — or anytime in between — click <strong>Export Graded CSV</strong> and email the file to <strong>Saqib Safdar</strong> (University of Leeds) for independent Cohen’s κ scoring against the sealed key.
+    </div>
+  </section>
+
+  <!-- VIEW 2: GRADING WORKSPACE -->
+  <div id="view-workspace" class="hidden">
+
+    <!-- SESSION BAR & PROGRESS -->
+    <section class="card" aria-label="Session status and export controls">
+      <div class="topbar">
+        <div class="scholar-pill">
+          Signed in as <strong id="ws-name"></strong> (<span id="ws-email"></span>)
+          <span id="ws-affil-wrap"></span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--emerald btn--small" id="btn-export-csv" type="button">Export Graded CSV</button>
+          <button class="btn btn--small" id="btn-export-json" type="button">Save JSON Backup</button>
+          <button class="btn btn--small" id="btn-mailto" type="button">Email Summary</button>
+          <button class="btn btn--small" id="btn-signout" type="button">Switch Scholar</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" id="progress-bar" aria-label="Grading progress">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="stats-line" id="stats-line" aria-live="polite">
+        <span id="stat-counts">0 / 150 graded</span>
+        <span id="stat-saved">Autosaved locally</span>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Filter loci">
+        <button role="tab" type="button" id="flt-all" data-filter="all" aria-selected="true">All (150)</button>
+        <button role="tab" type="button" id="flt-ungraded" data-filter="ungraded" aria-selected="false">Ungraded</button>
+        <button role="tab" type="button" id="flt-bab69" data-filter="bab69" aria-selected="false">Bāb 69 (111)</button>
+        <button role="tab" type="button" id="flt-bab70" data-filter="bab70" aria-selected="false">Bāb 70 (39)</button>
+        <button role="tab" type="button" id="flt-flagged" data-filter="flagged" aria-selected="false">Other / Abstain</button>
+        <button role="tab" type="button" id="flt-review" data-filter="review" aria-selected="false">Table Overview</button>
+      </div>
+    </section>
+
+    <!-- SINGLE-LOCUS BLIND GRADING CARD -->
+    <section class="card" id="grading-panel" aria-label="Active blind grading locus">
+      <div class="locus-meta">
+        <span class="locus-id" id="loc-id">FZ69-70-001</span>
+        <span id="loc-bab">Bāb 69</span>
+        <span id="loc-page">Page 454</span>
+        <span id="loc-pos" style="margin-inline-start:auto;">Item 1 of 150</span>
+      </div>
+
+      <div class="folio-box">
+        <strong>Konya Manuscript Reference:</strong>
+        <span id="loc-ref"></span>
+      </div>
+
+      <div class="context-box">
+        <span class="context-label">Passage / Reference Reading</span>
+        <div class="ar" id="loc-context"></div>
+      </div>
+
+      <form id="grade-form" novalidate>
+        <fieldset class="choice-group">
+          <legend>Which reading reflects the authentic 1238 CE autograph? <span style="font-weight:400; color:var(--muted); font-size:0.86rem;">(Shortcuts: 1=A, 2=B, 3=Other, 4=Abstain, ←/→ move)</span></legend>
+          <div class="opt-grid">
+            <label class="opt-card" for="opt-a">
+              <input type="radio" id="opt-a" name="choice" value="A">
+              <span class="opt-head">Option A <span class="kbd">1</span></span>
+              <span id="opt-a-text" class="opt-reading"></span>
+              <span id="opt-a-sub" class="opt-sub"></span>
+            </label>
+            <label class="opt-card" for="opt-b">
+              <input type="radio" id="opt-b" name="choice" value="B">
+              <span class="opt-head">Option B <span class="kbd">2</span></span>
+              <span id="opt-b-text" class="opt-reading"></span>
+              <span id="opt-b-sub" class="opt-sub"></span>
+            </label>
+            <label class="opt-card opt-card--other" for="opt-other">
+              <input type="radio" id="opt-other" name="choice" value="OTHER">
+              <span class="opt-head">Other Reading <span class="kbd">3</span></span>
+              <span class="opt-reading--tag">OTHER</span>
+              <span class="opt-sub">Neither A nor B; record preferred reading below.</span>
+            </label>
+            <label class="opt-card opt-card--abstain" for="opt-abstain">
+              <input type="radio" id="opt-abstain" name="choice" value="ABSTAIN">
+              <span class="opt-head">Abstain / Unclear <span class="kbd">4</span></span>
+              <span class="opt-reading--tag" style="background:#efede7;color:#3c3a33;">ABSTAIN</span>
+              <span class="opt-sub">Folio crop needed or reading genuinely ambiguous.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field" style="margin-block-start:1rem;">
+          <label for="scholar-notes">Scholar notes / alternate reading (optional)</label>
+          <textarea id="scholar-notes" name="notes" placeholder="Optional grammatical note, diacritic clarification, or preferred Arabic reading if choosing OTHER…"></textarea>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between;">
+          <div class="btn-row">
+            <button class="btn" id="btn-prev" type="button">← Previous</button>
+            <button class="btn btn--primary" id="btn-next" type="button">Save &amp; Next →</button>
+            <button class="btn btn--small" id="btn-next-ungraded" type="button">Next Ungraded</button>
+          </div>
+          <button class="btn btn--danger btn--small" id="btn-clear-choice" type="button">Clear This Locus</button>
+        </div>
+      </form>
+
+      <div class="jump-wrap">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted); margin-block-end:0.35rem;">
+          Quick Jump Grid (green = A/B · amber = Other · grey = Abstain · white = ungraded)
+        </div>
+        <div class="jump-grid" id="jump-grid" aria-label="Quick jump to any locus"></div>
+      </div>
+    </section>
+
+    <!-- TABLE OVERVIEW PANEL -->
+    <section class="card hidden" id="review-panel" aria-label="All 150 loci overview table">
+      <h2>All 150 Loci — Review Table</h2>
+      <p class="hint" style="margin-block-end:0.75rem;">Click any locus ID to jump straight to it.</p>
+      <div class="table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th scope="col">Locus</th>
+              <th scope="col">Bāb</th>
+              <th scope="col">Page</th>
+              <th scope="col">Option A</th>
+              <th scope="col">Option B</th>
+              <th scope="col">Choice</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="review-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script id="packet-data" type="application/json">[{"idx": 1, "locus_id": "FZ69-70-001", "bab": "69", "page": "454", "konya_ref": "Evkaf Müzesi 1850–1852, f. 152v (spread-154_R, l. 11): انزل", "context": "أنزل", "option_A": "نزل", "option_B": "أنزل"}, {"idx": 2, "locus_id": "FZ69-70-002", "bab": "70", "page": "565", "konya_ref": "Evkaf Müzesi 1852–1853, f. 89v (spread-089_L, l. 16): ذود — Zoomed strip spread-089_L_bot", "context": "ذود", "option_A": "ذود", "option_B": "CHOSEN"}, {"idx": 3, "locus_id": "FZ69-70-003", "bab": "69", "page": "504", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 7, f. 108v (spread-110_R, l. 9): ربه", "context": "ربه", "option_A": "به", "option_B": "ربه"}, {"idx": 4, "locus_id": "FZ69-70-004", "bab": "69", "page": "407", "konya_ref": "Evkaf Müzesi 1850–1852, f. 47v (spread-049_R, l. 15): علم سر هذا", "context": "علم سر هذا", "option_A": "علم هذا", "option_B": "علم سر هذا"}, {"idx": 5, "locus_id": "FZ69-70-005", "bab": "69", "page": "536", "konya_ref": "Evkaf Müzesi 1850–1852, f. 23v (spread-024_R, l. 7): فانه", "context": "فإنه", "option_A": "فإنه", "option_B": "فإنها"}, {"idx": 6, "locus_id": "FZ69-70-006", "bab": "69", "page": "521", "konya_ref": "Evkaf Müzesi 1850–1852, f. 148r (spread-149_L, l. 8): عند ربهم — Line 8 reads قال عند ربهم", "context": "عند ربهم", "option_A": "CHOSEN", "option_B": "عند ربهم"}, {"idx": 7, "locus_id": "FZ69-70-007", "bab": "70", "page": "551", "konya_ref": "Evkaf Müzesi 1852–1853, spread-056_R, l. 12: الجمود", "context": "الجمود", "option_A": "OTHER", "option_B": "الجمود"}, {"idx": 8, "locus_id": "FZ69-70-008", "bab": "69", "page": "506", "konya_ref": "Evkaf Müzesi 1850–1852, f. 111r (spread-112_L, l. 4): ولا يغرر بنفسه", "context": "ولا يغرر بنفسه", "option_A": "ولا يغري بنفسه", "option_B": "ولا يغرر بنفسه"}, {"idx": 9, "locus_id": "FZ69-70-009", "bab": "69", "page": "543", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 8, f. 38r (spread-038_L, l. 7): نفس — Line 7 clearly reads 'ق", "context": "نفس", "option_A": "نفس", "option_B": "CHOSEN"}, {"idx": 10, "locus_id": "FZ69-70-010", "bab": "69", "page": "405", "konya_ref": "Evkaf Müzesi 1850–1852, f. 44r (spread-045_L, l. 9): المبنيه", "context": "المبنية", "option_A": "المبنية", "option_B": "المنبئة"}, {"idx": 11, "locus_id": "FZ69-70-011", "bab": "69", "page": "397", "konya_ref": "Evkaf Müzesi 1850–1852, f. 25v (spread-027_R, l. 1): بسم الله الرحمن الرحيم — Ibn ʿArabī c", "context": "بسم الله الرحمن الرحيم", "option_A": "بسم الله الرحمن الرحيم", "option_B": "OTHER"}, {"idx": 12, "locus_id": "FZ69-70-012", "bab": "70", "page": "560", "konya_ref": "Evkaf Müzesi 1852–1853, f. 78v (spread-079_R, l. 3): يجعل لله", "context": "يجعل لله", "option_A": "يجعل لله", "option_B": "يجعل الله"}, {"idx": 13, "locus_id": "FZ69-70-013", "bab": "69", "page": "454", "konya_ref": "Evkaf Müzesi 1850–1852, f. 152r (spread-153_L, l. 15): او الصلاة", "context": "أو الصلاة", "option_A": "أو الصلاة", "option_B": "والصلاة"}, {"idx": 14, "locus_id": "FZ69-70-014", "bab": "69", "page": "514", "konya_ref": "Evkaf Müzesi 1850–1852, f. 133r (spread-134_L, ll. 1–2): يسجدون ... فهذا سجود (∅ heading)", "context": "يسجدون", "option_A": "يسجدون", "option_B": "CHOSEN"}, {"idx": 15, "locus_id": "FZ69-70-015", "bab": "69", "page": "440", "konya_ref": "Evkaf Müzesi 1850–1852, f. 121r (spread-122_L, l. 6): فلتجر", "context": "فلتجر", "option_A": "فلتجر", "option_B": "فالتجر"}, {"idx": 16, "locus_id": "FZ69-70-016", "bab": "69", "page": "482", "konya_ref": "Evkaf Müzesi 1850–1852, f. 57v (spread-059_R; folio scan not attached): [unverified: f. 57", "context": "إدراك", "option_A": "CHOSEN", "option_B": "إدراك"}, {"idx": 17, "locus_id": "FZ69-70-017", "bab": "69", "page": "418", "konya_ref": "Evkaf Müzesi 1850–1852, f. 73v (spread-075_R, l. 6): إليّ", "context": "إلي", "option_A": "لي", "option_B": "إلي"}, {"idx": 18, "locus_id": "FZ69-70-018", "bab": "69", "page": "540", "konya_ref": "Evkaf Müzesi 1850–1852, f. 31v (spread-032_R, l. 10): ولذا", "context": "ولذا", "option_A": "ولهذا", "option_B": "ولذا"}, {"idx": 19, "locus_id": "FZ69-70-019", "bab": "69", "page": "524", "konya_ref": "Evkaf Müzesi 1850–1852, f. 153v (spread-155_R, l. 9): ذووا المحارم", "context": "ذوو المحارم", "option_A": "ذوو المحارم", "option_B": "ذو والمحارم"}, {"idx": 20, "locus_id": "FZ69-70-020", "bab": "69", "page": "463", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 7, f. 14r (spread-015_L, l. 15): احداً", "context": "أحدا", "option_A": "أحد", "option_B": "أحدا"}, {"idx": 21, "locus_id": "FZ69-70-021", "bab": "69", "page": "436", "konya_ref": "Evkaf Müzesi 1850–1852, f. 114r (spread-115_R, l. 3): للعبد", "context": "للعبد", "option_A": "للعبد", "option_B": "لعبد"}, {"idx": 22, "locus_id": "FZ69-70-022", "bab": "69", "page": "538", "konya_ref": "Evkaf Müzesi 1850–1852, f. 29r (spread-029_L, l. 13): تميّز", "context": "تميّز", "option_A": "تميّز", "option_B": "تمييز"}, {"idx": 23, "locus_id": "FZ69-70-023", "bab": "69", "page": "515", "konya_ref": "Evkaf Müzesi 1850–1852, f. 133v (spread-135_R, ll. 7–8): اسجد واقترب اليَّ", "context": "اسجد واقترب إلي", "option_A": "اسجد واقترب إلي", "option_B": "اسجد واقترب لما"}, {"idx": 24, "locus_id": "FZ69-70-024", "bab": "69", "page": "496", "konya_ref": "Evkaf Müzesi 1850–1852, f. 90r (spread-091_L, l. 4): لمن", "context": "لمن", "option_A": "أين", "option_B": "لمن"}, {"idx": 25, "locus_id": "FZ69-70-025", "bab": "69", "page": "543", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 8, f. 38v–39r (spread-038_L, l. 17 – spread-039_R, l. 1): اذك", "context": "اذكروني أذكركم واشكروا لي", "option_A": "OTHER", "option_B": "اذكروني أذكركم واشكروا لي"}, {"idx": 26, "locus_id": "FZ69-70-026", "bab": "69", "page": "416", "konya_ref": "Evkaf Müzesi 1850–1852, f. 70r (spread-071_R, l. 6): مما", "context": "مما", "option_A": "بما", "option_B": "مما"}, {"idx": 27, "locus_id": "FZ69-70-027", "bab": "69", "page": "498", "konya_ref": "Evkaf Müzesi 1850–1852, f. 95v (spread-097_R, l. 2): وعندنا هي", "context": "وعندنا هي", "option_A": "وعنده تناهى", "option_B": "وعندنا هي"}, {"idx": 28, "locus_id": "FZ69-70-028", "bab": "70", "page": "589", "konya_ref": "Evkaf Müzesi 1852–1853, f. 141v (spread-142_L, l. 14): او — Zoomed strip spread-142_L_bot", "context": "أو", "option_A": "أو", "option_B": "CHOSEN"}, {"idx": 29, "locus_id": "FZ69-70-029", "bab": "69", "page": "415", "konya_ref": "Evkaf Müzesi 1850–1852, f. 67v (spread-069_R, l. 1): اذ — The very first word of f. 67v, l", "context": "إذ", "option_A": "إذ", "option_B": "CHOSEN"}, {"idx": 30, "locus_id": "FZ69-70-030", "bab": "69", "page": "403", "konya_ref": "Evkaf Müzesi 1850–1852, f. 39r (spread-040_L, l. 13): ولا ينتقص", "context": "ولا ينتقص", "option_A": "ولا ينقص", "option_B": "ولا ينتقص"}, {"idx": 31, "locus_id": "FZ69-70-031", "bab": "70", "page": "568", "konya_ref": "Evkaf Müzesi 1852–1853, f. 97r (spread-097_R, l. 4): شهوده العبودية لربه من غير نظر", "context": "شهوده العبودية لربه من غير نظر", "option_A": "شهوده العبودية لربه من غير نظر", "option_B": "شهود العبودية من غير نظر"}, {"idx": 32, "locus_id": "FZ69-70-032", "bab": "69", "page": "457", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 6, f. 157v (spread-159_R, l. 10): الجلسه — On l. 10, Ibn ʿAra", "context": "الجلسة", "option_A": "الجلسة", "option_B": "CHOSEN"}, {"idx": 33, "locus_id": "FZ69-70-033", "bab": "70", "page": "592", "konya_ref": "Evkaf Müzesi 1852–1853, f. 149r (spread-150_R, l. 1): العشر — Zoomed strip spread-150_R_to", "context": "العشر", "option_A": "OTHER", "option_B": "العشر"}, {"idx": 34, "locus_id": "FZ69-70-034", "bab": "69", "page": "398", "konya_ref": "Evkaf Müzesi 1850–1852, f. 29v (spread-031_R, l. 11): خالقها", "context": "خالقها", "option_A": "خالقه", "option_B": "خالقها"}, {"idx": 35, "locus_id": "FZ69-70-035", "bab": "69", "page": "407", "konya_ref": "Evkaf Müzesi 1850–1852, f. 48r (spread-049_L, l. 11): ستر الميل", "context": "ستر الميل", "option_A": "ستر الميل", "option_B": "سرابيل"}, {"idx": 36, "locus_id": "FZ69-70-036", "bab": "69", "page": "393", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 6, f. 16v (spread-018_R, l. 11): الى — Line 11 opens clearly", "context": "إلى", "option_A": "إلى", "option_B": "CHOSEN"}, {"idx": 37, "locus_id": "FZ69-70-037", "bab": "69", "page": "528", "konya_ref": "Evkaf Müzesi 1850–1852, f. 6r (spread-006_L, l. 9): يذكر — On f. 6r, l. 9, the autograph c", "context": "يذكر", "option_A": "يذكر", "option_B": "OTHER"}, {"idx": 38, "locus_id": "FZ69-70-038", "bab": "70", "page": "578", "konya_ref": "Evkaf Müzesi 1852–1853, f. 119r (spread-119_R, l. 7): اخذة", "context": "آخذة", "option_A": "أخذته", "option_B": "آخذة"}, {"idx": 39, "locus_id": "FZ69-70-039", "bab": "69", "page": "518", "konya_ref": "Evkaf Müzesi 1850–1852, f. 140v (spread-142_R, l. 4): وبنى على", "context": "وبنى على", "option_A": "ومبني على", "option_B": "وبنى على"}, {"idx": 40, "locus_id": "FZ69-70-040", "bab": "69", "page": "502", "konya_ref": "Evkaf Müzesi 1850–1852, f. 102r (spread-103_L, l. 8): ربه", "context": "ربه", "option_A": "به", "option_B": "ربه"}, {"idx": 41, "locus_id": "FZ69-70-041", "bab": "70", "page": "557", "konya_ref": "Evkaf Müzesi 1852–1853, f. 71r (spread-071_L, l. 6): وغلط", "context": "وغلط", "option_A": "وغلط", "option_B": "وغالط"}, {"idx": 42, "locus_id": "FZ69-70-042", "bab": "69", "page": "396", "konya_ref": "Evkaf Müzesi 1850–1852, f. 22v (spread-024_R, l. 11): تخيله — Clearly written تخيله with t", "context": "تخيله", "option_A": "CHOSEN", "option_B": "تخيله"}, {"idx": 43, "locus_id": "FZ69-70-043", "bab": "69", "page": "392", "konya_ref": "Evkaf Müzesi 1850–1852, f. 15r (spread-016_L, l. 13): فطهر — Line 13 writes فطهر with both", "context": "فظهر", "option_A": "CHOSEN", "option_B": "فظهر"}, {"idx": 44, "locus_id": "FZ69-70-044", "bab": "70", "page": "583", "konya_ref": "Evkaf Müzesi 1852–1853, f. 130r (spread-130_R, l. 2): ما هو مولد مولود — Zoomed strip spre", "context": "ما هو مولد مولود", "option_A": "OTHER", "option_B": "ما هو مولد مولود"}, {"idx": 45, "locus_id": "FZ69-70-045", "bab": "69", "page": "470", "konya_ref": "Evkaf Müzesi 1850–1852, f. 29v (spread-030_L, l. 1): بها", "context": "بها", "option_A": "إما", "option_B": "بها"}, {"idx": 46, "locus_id": "FZ69-70-046", "bab": "70", "page": "549", "konya_ref": "Evkaf Müzesi 1852–1853, spread-053_R, l. 6: أد إليه", "context": "أد إليه", "option_A": "أد إليه", "option_B": "فأد إليه"}, {"idx": 47, "locus_id": "FZ69-70-047", "bab": "70", "page": "586", "konya_ref": "Evkaf Müzesi 1852–1853, f. 134v (spread-134_L, l. 17): عن — Zoomed strip spread-134_L_bot", "context": "عن", "option_A": "عن", "option_B": "OTHER"}, {"idx": 48, "locus_id": "FZ69-70-048", "bab": "69", "page": "482", "konya_ref": "Evkaf Müzesi 1850–1852, f. 58r (spread-059_L, l. 8): ما — Line 8 of f. 58r (spread-059_L)", "context": "ما", "option_A": "OTHER", "option_B": "ما"}, {"idx": 49, "locus_id": "FZ69-70-049", "bab": "69", "page": "407", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 6, f. 48r (spread-049_L, l. 7): ابدا", "context": "أبدا", "option_A": "أبدا", "option_B": "أبد"}, {"idx": 50, "locus_id": "FZ69-70-050", "bab": "69", "page": "534", "konya_ref": "Evkaf Müzesi 1850–1852, f. 19r (spread-019_L, l. 10)): اشاره وحقيقه", "context": "إشارة وحقيقة", "option_A": "إشارة حقيقة", "option_B": "إشارة وحقيقة"}, {"idx": 51, "locus_id": "FZ69-70-051", "bab": "69", "page": "422", "konya_ref": "Evkaf Müzesi 1850–1852, f. 81r (spread-082_L, l. 9): الا لضروره", "context": "لضرورة", "option_A": "لضرورة", "option_B": "ضرورة"}, {"idx": 52, "locus_id": "FZ69-70-052", "bab": "69", "page": "414", "konya_ref": "Evkaf Müzesi 1850–1852, f. 65r (spread-066_L, l. 14), vol. 6: نثلثه", "context": "نثلثه", "option_A": "نثلثه", "option_B": "تثلثه"}, {"idx": 53, "locus_id": "FZ69-70-053", "bab": "69", "page": "438", "konya_ref": "Evkaf Müzesi 1850–1852, f. 117v (spread-118_L, l. 1): فما فعل", "context": "فما فعل", "option_A": "فما فعل", "option_B": "فافعل"}, {"idx": 54, "locus_id": "FZ69-70-054", "bab": "69", "page": "517", "konya_ref": "Evkaf Müzesi 1850–1852, f. 140r (spread-141_R, l. 6): ليحفظه", "context": "ليحفظه", "option_A": "لتحفظه", "option_B": "ليحفظه"}, {"idx": 55, "locus_id": "FZ69-70-055", "bab": "69", "page": "546", "konya_ref": "Evkaf Müzesi 1850–1852, f. 44r (spread-044_L, l. 11): انبيا", "context": "أنبياء", "option_A": "كأنبياء", "option_B": "أنبياء"}, {"idx": 56, "locus_id": "FZ69-70-056", "bab": "69", "page": "540", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 8, f. 32r (spread-032_L, l. 11): فلا نقيد", "context": "فلا نقيد", "option_A": "فلا نقيد", "option_B": "OTHER"}, {"idx": 57, "locus_id": "FZ69-70-057", "bab": "70", "page": "563", "konya_ref": "Evkaf Müzesi 1852–1853, f. 84v (spread-084_L, l. 10): منا ولهم — Zoomed strip spread-084_L", "context": "منا ولهم", "option_A": "منا ولهم", "option_B": "CHOSEN"}, {"idx": 58, "locus_id": "FZ69-70-058", "bab": "70", "page": "587", "konya_ref": "Evkaf Müzesi 1852–1853, f. 136v (spread-136_L, l. 7): الفقر", "context": "الفقر", "option_A": "الفقر", "option_B": "لفقر"}, {"idx": 59, "locus_id": "FZ69-70-059", "bab": "69", "page": "434", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 6, f. 107v (spread-109_R, l. 10): تبارك — On f. 107v (spread-", "context": "تبارك", "option_A": "تبارك", "option_B": "CHOSEN"}, {"idx": 60, "locus_id": "FZ69-70-060", "bab": "69", "page": "395", "konya_ref": "Evkaf Müzesi 1850–1852, f. 21v (spread-023_R, l. 8): ليلةٍ", "context": "ليلة", "option_A": "ليلة", "option_B": "ليله"}, {"idx": 61, "locus_id": "FZ69-70-061", "bab": "70", "page": "578", "konya_ref": "Evkaf Müzesi 1852–1853, f. 117v (spread-117_L, ll. 15–16): الصديق في دخوله", "context": "الصديق في دخوله", "option_A": "الصديق رضي الله عنه في دخوله", "option_B": "الصديق في دخوله"}, {"idx": 62, "locus_id": "FZ69-70-062", "bab": "69", "page": "541", "konya_ref": "Evkaf Müzesi 1850–1852, f. 35r (spread-035_L, l. 10): الباطل — Line 10 clearly reads فانها", "context": "الباطل", "option_A": "CHOSEN", "option_B": "الباطل"}, {"idx": 63, "locus_id": "FZ69-70-063", "bab": "69", "page": "504", "konya_ref": "Evkaf Müzesi 1850–1852, f. 108r (spread-109_L, l. 1): الا — On f. 108r, l. 1, the text rea", "context": "ألا", "option_A": "OTHER", "option_B": "ألا"}, {"idx": 64, "locus_id": "FZ69-70-064", "bab": "69", "page": "433", "konya_ref": "Evkaf Müzesi 1850–1852, f. 107r (spread-108_L, l. 13): بربه", "context": "بربه", "option_A": "بربه", "option_B": "ربه"}, {"idx": 65, "locus_id": "FZ69-70-065", "bab": "69", "page": "537", "konya_ref": "Evkaf Müzesi 1850–1852, f. 24v (spread-025_R, l. 14): عليها فيه فانتهيت", "context": "عليها فيه فانتهيت", "option_A": "عليها فيه فانتهيت", "option_B": "عليها فانتهيت"}, {"idx": 66, "locus_id": "FZ69-70-066", "bab": "69", "page": "519", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 7, f. 143v (spread-144_L, l. 3): تضاعف — At the left end of l", "context": "تضاعف", "option_A": "تضاعف", "option_B": "CHOSEN"}, {"idx": 67, "locus_id": "FZ69-70-067", "bab": "69", "page": "398", "konya_ref": "Evkaf Müzesi 1850–1852, f. 29v (spread-031_R, ll. 9–10): لامكانها افتقار — Lines 9–10 read", "context": "لإمكانها افتقار", "option_A": "CHOSEN", "option_B": "لإمكانها افتقار"}, {"idx": 68, "locus_id": "FZ69-70-068", "bab": "69", "page": "421", "konya_ref": "Evkaf Müzesi 1850–1852, f. 79v (spread-081_R, ll. 10–11): اذا قرات القران فاستعذ بالله — O", "context": "إذا قرأت القرآن فاستعذ بالله", "option_A": "OTHER", "option_B": "إذا قرأت القرآن فاستعذ بالله"}, {"idx": 69, "locus_id": "FZ69-70-069", "bab": "69", "page": "386", "konya_ref": "Evkaf Müzesi 1850–1852, f. 1v (spread-003_R, l. 8): وانتدا", "context": "وانتدى", "option_A": "وانتدى", "option_B": "وابتدى"}, {"idx": 70, "locus_id": "FZ69-70-070", "bab": "70", "page": "594", "konya_ref": "Evkaf Müzesi 1852–1853, vol08/spread-153_L, l. 7: وقال والله غني عن العالمين", "context": "وقال والله غني عن العالمين", "option_A": "وقال والله الغني عن العالمين", "option_B": "وقال والله غني عن العالمين"}, {"idx": 71, "locus_id": "FZ69-70-071", "bab": "69", "page": "395", "konya_ref": "Evkaf Müzesi 1850–1852, f. 20v (spread-022_R, l. 7): فللشارع ان", "context": "فللشارع إن", "option_A": "فللشارع إن", "option_B": "فالشارع إن"}, {"idx": 72, "locus_id": "FZ69-70-072", "bab": "70", "page": "591", "konya_ref": "Evkaf Müzesi 1852–1853, f. 145r (spread-146_R, l. 14): الفرض — Zoomed strip spread-146_R_b", "context": "الفرض", "option_A": "CHOSEN", "option_B": "الفرض"}, {"idx": 73, "locus_id": "FZ69-70-073", "bab": "69", "page": "531", "konya_ref": "Evkaf Müzesi 1850–1852, f. 12r (spread-012_R, l. 14) : يقوم فيه", "context": "يقوم فيه", "option_A": "يقوم الإمام فيه", "option_B": "يقوم فيه"}, {"idx": 74, "locus_id": "FZ69-70-074", "bab": "70", "page": "585", "konya_ref": "Evkaf Müzesi 1852–1853, f. 134r (spread-134_R, ll. 1–2): عطاوه الا عن قهر", "context": "عطاؤه إلا عن قهر", "option_A": "عطاؤه إلا عن قهر", "option_B": "عطاؤه لا عن قهر"}, {"idx": 75, "locus_id": "FZ69-70-075", "bab": "70", "page": "580", "konya_ref": "Evkaf Müzesi 1852–1853, f. 123r (spread-123_R, l. 17): بيده", "context": "بيده", "option_A": "بيده", "option_B": "بيد"}, {"idx": 76, "locus_id": "FZ69-70-076", "bab": "69", "page": "509", "konya_ref": "Evkaf Müzesi 1850–1852, f. 120v (spread-122_R, l. 8): ولم — Line 8 clearly reads فمن سجد ف", "context": "ولم", "option_A": "CHOSEN", "option_B": "ولم"}, {"idx": 77, "locus_id": "FZ69-70-077", "bab": "69", "page": "425", "konya_ref": "Evkaf Müzesi 1850–1852, f. 89v (spread-090_L, l. 8): ملك يوم الدين — Line 8 reads الى قوله", "context": "يوم الدين", "option_A": "يوم الدين", "option_B": "CHOSEN"}, {"idx": 78, "locus_id": "FZ69-70-078", "bab": "69", "page": "535", "konya_ref": "Evkaf Müzesi 1850–1852, f. 21r (spread-021_L, l. 4): وعمرو وفي", "context": "وعمرو وفي", "option_A": "وعمرو وفي", "option_B": "وعمر وفي"}, {"idx": 79, "locus_id": "FZ69-70-079", "bab": "70", "page": "594", "konya_ref": "Evkaf Müzesi 1852–1853, vol08/spread-153_R, l. 18: واعتبرنا", "context": "واعتبرنا", "option_A": "أو اعتبرنا", "option_B": "واعتبرنا"}, {"idx": 80, "locus_id": "FZ69-70-080", "bab": "69", "page": "406", "konya_ref": "Evkaf Müzesi 1850–1852, f. 46r (spread-047_L, l. 11): ما منه — Clearly written in Ibn ʿAra", "context": "ما منه", "option_A": "OTHER", "option_B": "ما منه"}, {"idx": 81, "locus_id": "FZ69-70-081", "bab": "69", "page": "514", "konya_ref": "Evkaf Müzesi 1850–1852, f. 131r (spread-132_L, l. 6): لمن", "context": "لمن", "option_A": "لمن", "option_B": "أن"}, {"idx": 82, "locus_id": "FZ69-70-082", "bab": "70", "page": "569", "konya_ref": "Evkaf Müzesi 1852–1853, f. 97r (spread-097_R, l. 5): ذكرا وانثى — Zoomed strip spread-097_", "context": "ذكرا وأنثى", "option_A": "ذكرا وأنثى", "option_B": "OTHER"}, {"idx": 83, "locus_id": "FZ69-70-083", "bab": "70", "page": "590", "konya_ref": "Evkaf Müzesi 1852–1853, f. 144v (spread-145_L, l. 4–5): وصل صدقة", "context": "وصل صدقة", "option_A": "فصل صدقة", "option_B": "وصل صدقة"}, {"idx": 84, "locus_id": "FZ69-70-084", "bab": "70", "page": "591", "konya_ref": "Evkaf Müzesi 1852–1853, f. 145v (spread-146_L, l. 17): الوجه", "context": "الوجه", "option_A": "الوجه", "option_B": "لوجه"}, {"idx": 85, "locus_id": "FZ69-70-085", "bab": "70", "page": "577", "konya_ref": "Evkaf Müzesi 1852–1853, f. 117r (spread-117_L, l. 1): من علم ثواب", "context": "من علم ثواب", "option_A": "من علم ثواب", "option_B": "من ثواب"}, {"idx": 86, "locus_id": "FZ69-70-086", "bab": "69", "page": "393", "konya_ref": "Evkaf Müzesi 1850–1852, f. 17r (spread-018_L, l. 14): اخرها", "context": "آخرها", "option_A": "آخرها", "option_B": "آخره"}, {"idx": 87, "locus_id": "FZ69-70-087", "bab": "69", "page": "539", "konya_ref": "Evkaf Müzesi 1850–1852, f. 31r (spread-031_L, l. 4): المطلق — Ibn ʿArabī clearly writes اي", "context": "المطلق", "option_A": "CHOSEN", "option_B": "المطلق"}, {"idx": 88, "locus_id": "FZ69-70-088", "bab": "70", "page": "580", "konya_ref": "Evkaf Müzesi 1852–1853, f. 123v (spread-123_L, l. 4): فنسميه ملك استحقاق", "context": "فنسميه ملك استحقاق", "option_A": "فنسميه ملك استحقاق", "option_B": "فيسميه ملك استحقاق"}, {"idx": 89, "locus_id": "FZ69-70-089", "bab": "69", "page": "501", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 7, f. 100r (spread-101_L, l. 4): بها عباده — Ibn ʿArabī's aut", "context": "بها عباده", "option_A": "CHOSEN", "option_B": "بها عباده"}, {"idx": 90, "locus_id": "FZ69-70-090", "bab": "69", "page": "539", "konya_ref": "Evkaf Müzesi 1850–1852, f. 31r (spread-031_R, l. 14);: او بالتوحيد — At the left end of l.", "context": "أو بالتوحيد", "option_A": "CHOSEN", "option_B": "أو بالتوحيد"}, {"idx": 91, "locus_id": "FZ69-70-091", "bab": "69", "page": "440", "konya_ref": "Evkaf Müzesi 1850–1852, f. 120v (spread-122_R, l. 15) & f. 121r (spread-122_L, l. 1): انته", "context": "انتهض", "option_A": "انتهض", "option_B": "اتهض"}, {"idx": 92, "locus_id": "FZ69-70-092", "bab": "69", "page": "459", "konya_ref": "Evkaf Müzesi 1850–1852, f. 5r (spread-006_L, l. 5): بالارتقا — At the end of f. 5r, l. 5,", "context": "بالارتقاء", "option_A": "OTHER", "option_B": "بالارتقاء"}, {"idx": 93, "locus_id": "FZ69-70-093", "bab": "70", "page": "600", "konya_ref": "Evkaf Müzesi 1852–1853, vol09/spread-011_L, l. 13: فريض", "context": "فريض", "option_A": "فرض", "option_B": "فريض"}, {"idx": 94, "locus_id": "FZ69-70-094", "bab": "70", "page": "592", "konya_ref": "Evkaf Müzesi 1852–1853, f. 148v (spread-149_L, l. 11): وهو التمر — Zoomed strip spread-149", "context": "وهو التمر", "option_A": "وهو التمر", "option_B": "OTHER"}, {"idx": 95, "locus_id": "FZ69-70-095", "bab": "69", "page": "401", "konya_ref": "Evkaf Müzesi 1850–1852, f. 34v (spread-036_R, l. 10): يمنعنّكم — Line 10 reads 'يقول لا يم", "context": "يمنعنكم", "option_A": "OTHER", "option_B": "يمنعنكم"}, {"idx": 96, "locus_id": "FZ69-70-096", "bab": "70", "page": "588", "konya_ref": "Evkaf Müzesi 1852–1853, f. 141r (spread-142_R, l. 1): فما ثم الا هذا", "context": "فما ثم إلا هذا", "option_A": "فما ثم لا هذا", "option_B": "فما ثم إلا هذا"}, {"idx": 97, "locus_id": "FZ69-70-097", "bab": "69", "page": "440", "konya_ref": "Evkaf Müzesi 1850–1852, f. 122r (spread-123_L, l. 10): لله", "context": "لله", "option_A": "لله", "option_B": "الله"}, {"idx": 98, "locus_id": "FZ69-70-098", "bab": "69", "page": "538", "konya_ref": "Evkaf Müzesi 1850–1852, f. 28v (spread-029_R, l. 6): من ذلك مما تعلمه", "context": "من ذلك مما تعلمه", "option_A": "من ذلك تعلمه", "option_B": "من ذلك مما تعلمه"}, {"idx": 99, "locus_id": "FZ69-70-099", "bab": "69", "page": "394", "konya_ref": "Evkaf Müzesi 1850–1852, f. 20r (spread-021_L, l. 4): اختلف علما", "context": "اختلف علماء", "option_A": "اختلفت علماء", "option_B": "اختلف علماء"}, {"idx": 100, "locus_id": "FZ69-70-100", "bab": "69", "page": "507", "konya_ref": "Evkaf Müzesi 1850–1852, f. 115r (spread-116_L, l. 16): رفعهما", "context": "رفعهما", "option_A": "رفعها", "option_B": "رفعهما"}, {"idx": 101, "locus_id": "FZ69-70-101", "bab": "70", "page": "561", "konya_ref": "Evkaf Müzesi 1852–1853, f. 80v (spread-081_R, l. 7): بعده", "context": "بعده", "option_A": "بعد", "option_B": "بعده"}, {"idx": 102, "locus_id": "FZ69-70-102", "bab": "69", "page": "517", "konya_ref": "Evkaf Müzesi 1850–1852, f. 139r (spread-140_L, l. 6): فتفنيني", "context": "فتفنيني", "option_A": "فتفنيني", "option_B": "فتغنيني"}, {"idx": 103, "locus_id": "FZ69-70-103", "bab": "69", "page": "498", "konya_ref": "Evkaf Müzesi 1850–1852, f. 94r (spread-095_L, l. 15): الرياح", "context": "الرياح", "option_A": "الريح", "option_B": "الرياح"}, {"idx": 104, "locus_id": "FZ69-70-104", "bab": "69", "page": "504", "konya_ref": "Evkaf Müzesi 1850–1852, f. 108r (spread-109_L, l. 3): مغيرا عليه", "context": "مغيرا عليه", "option_A": "مغيرا عليه", "option_B": "معيرا عليه"}, {"idx": 105, "locus_id": "FZ69-70-105", "bab": "69", "page": "523", "konya_ref": "Evkaf Müzesi 1850–1852, f. 153r (spread-154_L, l. 2): تلزمه", "context": "تلزمه", "option_A": "يلزمه", "option_B": "تلزمه"}, {"idx": 106, "locus_id": "FZ69-70-106", "bab": "69", "page": "529", "konya_ref": "Evkaf Müzesi 1850–1852, f. 9r (spread-009_L, l. 2): ابدل له", "context": "أبدل له", "option_A": "أبدل له", "option_B": "أبدله"}, {"idx": 107, "locus_id": "FZ69-70-107", "bab": "70", "page": "556", "konya_ref": "Evkaf Müzesi 1852–1853, f. 67r (spread-067_L, l. 6): سوا — Zoomed strip spread-067_L_top.p", "context": "سوءا", "option_A": "سوءا", "option_B": "OTHER"}, {"idx": 108, "locus_id": "FZ69-70-108", "bab": "69", "page": "395", "konya_ref": "Evkaf Müzesi 1850–1852, f. 21v (spread-023_R, l. 13): للمعنى", "context": "للمعنى", "option_A": "لمعنى", "option_B": "للمعنى"}, {"idx": 109, "locus_id": "FZ69-70-109", "bab": "69", "page": "424", "konya_ref": "Evkaf Müzesi 1850–1852, f. 85v (spread-087_R, l. 6): ملك يوم الدين — Ibn Arabi writes ملك", "context": "يوم الدين", "option_A": "CHOSEN", "option_B": "يوم الدين"}, {"idx": 110, "locus_id": "FZ69-70-110", "bab": "69", "page": "498", "konya_ref": "Evkaf Müzesi 1850–1852, f. 94v (spread-096_R, l. 12): تجل — Clearly written as عن تجل الاه", "context": "تجل", "option_A": "تجل", "option_B": "CHOSEN"}, {"idx": 111, "locus_id": "FZ69-70-111", "bab": "69", "page": "537", "konya_ref": "Evkaf Müzesi 1850–1852, f. 27r (spread-027_L, l. 3): ٮعد (بعد) — Written as unpointed ٮعد", "context": "بعد", "option_A": "CHOSEN", "option_B": "بعد"}, {"idx": 112, "locus_id": "FZ69-70-112", "bab": "69", "page": "511", "konya_ref": "Evkaf Müzesi 1850–1852, f. 124v (spread-126_R, ll. 16–17): شاهد الحال", "context": "شاهد الحال", "option_A": "شاهد الحال", "option_B": "شاهد الحالة"}, {"idx": 113, "locus_id": "FZ69-70-113", "bab": "70", "page": "552", "konya_ref": "Evkaf Müzesi 1852–1853, spread-059_L, l. 7: تقسم", "context": "تقسم", "option_A": "تقسم", "option_B": "انقسم"}, {"idx": 114, "locus_id": "FZ69-70-114", "bab": "69", "page": "493", "konya_ref": "Evkaf Müzesi 1850–1852, f. 82v (spread-084_R, l. 11): وامورا عظاما — Line 11 opens clearly", "context": "وأمورا عظاما", "option_A": "OTHER", "option_B": "وأمورا عظاما"}, {"idx": 115, "locus_id": "FZ69-70-115", "bab": "69", "page": "458", "konya_ref": "Evkaf Müzesi 1850–1852, f. 3v (spread-004_L, l. 11): فانه — Line 11 clearly reads 'فانه' a", "context": "فإنه", "option_A": "CHOSEN", "option_B": "فإنه"}, {"idx": 116, "locus_id": "FZ69-70-116", "bab": "70", "page": "583", "konya_ref": "Evkaf Müzesi 1852–1853, f. 128r (spread-128_R, l. 14): تَعَبُّداً ويجتهدون", "context": "تعبدا ويجتهدون", "option_A": "تعبدا ويجتهدون", "option_B": "تعبد أو يجتهدون"}, {"idx": 117, "locus_id": "FZ69-70-117", "bab": "69", "page": "388", "konya_ref": "Evkaf Müzesi 1850–1852, f. 7r (spread-008_L, l. 1): تنعت", "context": "تنعت", "option_A": "تنعت", "option_B": "نعت"}, {"idx": 118, "locus_id": "FZ69-70-118", "bab": "70", "page": "553", "konya_ref": "Evkaf Müzesi 1852–1853, spread-062_R, l. 6: اجتمعا", "context": "اجتمعا", "option_A": "CHOSEN", "option_B": "اجتمعا"}, {"idx": 119, "locus_id": "FZ69-70-119", "bab": "69", "page": "515", "konya_ref": "Evkaf Müzesi 1850–1852, f. 133r (spread-134_L, ll. 13–14): وجميع الاناث", "context": "وجميع الإناث", "option_A": "وجميع الأناثي", "option_B": "وجميع الإناث"}, {"idx": 120, "locus_id": "FZ69-70-120", "bab": "69", "page": "392", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 6, f. 14v (spread-016_R, l. 13): درجه", "context": "درجة", "option_A": "درجة", "option_B": "رتبة"}, {"idx": 121, "locus_id": "FZ69-70-121", "bab": "70", "page": "591", "konya_ref": "Evkaf Müzesi 1852–1853, f. 146r (spread-147_R, l. 13): والمجموع فما ثم", "context": "والمجموع فما ثم", "option_A": "والمجموع فثم", "option_B": "والمجموع فما ثم"}, {"idx": 122, "locus_id": "FZ69-70-122", "bab": "69", "page": "512", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 7, f. 127v (spread-129_R, l. 11): عند الله كحكم الكواكب فى ال", "context": "كحكم", "option_A": "OTHER", "option_B": "كحكم"}, {"idx": 123, "locus_id": "FZ69-70-123", "bab": "69", "page": "478", "konya_ref": "Evkaf Müzesi 1850–1852, f. 48r (spread-049_L, l. 14): مقرا بربه", "context": "مقرا بربه", "option_A": "مقررا به", "option_B": "مقرا بربه"}, {"idx": 124, "locus_id": "FZ69-70-124", "bab": "70", "page": "554", "konya_ref": "Evkaf Müzesi 1852–1853, f. 63r (spread-063_L, l. 9): الدين — Zoomed strip spread-063_L_mid", "context": "الدين", "option_A": "CHOSEN", "option_B": "الدين"}, {"idx": 125, "locus_id": "FZ69-70-125", "bab": "69", "page": "461", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 7, f. 10r (spread-011_L, l. 14): لا", "context": "لا", "option_A": "لا", "option_B": "OTHER"}, {"idx": 126, "locus_id": "FZ69-70-126", "bab": "69", "page": "475", "konya_ref": "Evkaf Müzesi 1850–1852, f. 41v (spread-042_L, l. 14): فمرضه", "context": "فمرضه", "option_A": "فمرضه", "option_B": "فرضه"}, {"idx": 127, "locus_id": "FZ69-70-127", "bab": "69", "page": "389", "konya_ref": "Evkaf Müzesi 1850–1852, f. 7r (spread-008_L, l. 16): عن — On f. 7r, l. 16, the autograph c", "context": "عن", "option_A": "CHOSEN", "option_B": "عن"}, {"idx": 128, "locus_id": "FZ69-70-128", "bab": "70", "page": "556", "konya_ref": "Evkaf Müzesi 1852–1853, f. 67r (spread-067_L, l. 14): بينها لتجتنب", "context": "بينها لتجتنب", "option_A": "بينها لتجتنب", "option_B": "بها التحجب"}, {"idx": 129, "locus_id": "FZ69-70-129", "bab": "69", "page": "524", "konya_ref": "Evkaf Müzesi 1850–1852, f. 153v (spread-155_R, ll. 2–3): في وصل غسل من", "context": "في وصل غسل من", "option_A": "في فصل غسل من", "option_B": "في وصل غسل من"}, {"idx": 130, "locus_id": "FZ69-70-130", "bab": "69", "page": "529", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 8, f. 8v (spread-009_R, l. 8): دايبا", "context": "دائبا", "option_A": "دائما", "option_B": "دائبا"}, {"idx": 131, "locus_id": "FZ69-70-131", "bab": "69", "page": "472", "konya_ref": "Evkaf Müzesi 1850–1852, f. 33v (spread-035_R, l. 8): القربه — Line 8 reads 'التعجيل واما ا", "context": "القربة", "option_A": "CHOSEN", "option_B": "القربة"}, {"idx": 132, "locus_id": "FZ69-70-132", "bab": "69", "page": "418", "konya_ref": "Evkaf Müzesi 1850–1852, f. 73v (spread-075_R, l. 9): يعبده", "context": "يعبده", "option_A": "يعبده", "option_B": "يعبد"}, {"idx": 133, "locus_id": "FZ69-70-133", "bab": "69", "page": "446", "konya_ref": "Evkaf Müzesi 1850–1852, f. 134r (spread-135_L, l. 10): للشي — On f. 134r, l. 10, after 'قا", "context": "للشيء", "option_A": "للشيء", "option_B": "OTHER"}, {"idx": 134, "locus_id": "FZ69-70-134", "bab": "69", "page": "391", "konya_ref": "Evkaf Müzesi 1850–1852, f. 13r (spread-014_L, ll. 6–7): بالعالم الروحاني", "context": "بالعالم الروحاني", "option_A": "بالعالم الروحاني", "option_B": "بعالم الروحاني"}, {"idx": 135, "locus_id": "FZ69-70-135", "bab": "69", "page": "534", "konya_ref": "Evkaf Müzesi 1850–1852, f. 18v (spread-019_R, l. 13–14)): فمن قائل", "context": "فمن قائل", "option_A": "فمن قائل", "option_B": "فقيل"}, {"idx": 136, "locus_id": "FZ69-70-136", "bab": "69", "page": "441", "konya_ref": "Evkaf Müzesi 1850–1852, f. 123v (spread-125_R, l. 13): تم — Written as an unpointed initia", "context": "تم", "option_A": "CHOSEN", "option_B": "تم"}, {"idx": 137, "locus_id": "FZ69-70-137", "bab": "69", "page": "514", "konya_ref": "Evkaf Müzesi 1850–1852, f. 132v (spread-134_R, l. 14): فما سجدها", "context": "فما سجدها", "option_A": "فاسجدها", "option_B": "فما سجدها"}, {"idx": 138, "locus_id": "FZ69-70-138", "bab": "69", "page": "505", "konya_ref": "Evkaf Müzesi 1850–1852, f. 109r (spread-110_L, l. 9): الاشر والبطر", "context": "الأشر والبطر", "option_A": "البطر والأشر", "option_B": "الأشر والبطر"}, {"idx": 139, "locus_id": "FZ69-70-139", "bab": "69", "page": "521", "konya_ref": "Evkaf Müzesi 1850–1852, f. 147v (spread-149_R, l. 8): الاعتبار في هذا الفصل", "context": "الاعتبار في هذا الفصل", "option_A": "اعتبار هذا الفصل)", "option_B": "الاعتبار في هذا الفصل"}, {"idx": 140, "locus_id": "FZ69-70-140", "bab": "69", "page": "520", "konya_ref": "Evkaf Müzesi 1850–1852, f. 147r (spread-148_R, ll. 16–17): واعتبار — Line 16 ends with 'قا", "context": "واعتبار", "option_A": "CHOSEN", "option_B": "واعتبار"}, {"idx": 141, "locus_id": "FZ69-70-141", "bab": "69", "page": "398", "konya_ref": "Evkaf Müzesi 1850–1852, f. 28v (spread-030_R, l. 4): القيام", "context": "القيام", "option_A": "للقيام", "option_B": "القيام"}, {"idx": 142, "locus_id": "FZ69-70-142", "bab": "69", "page": "537", "konya_ref": "Evkaf Müzesi 1850–1852, f. 25r (spread-025_L, ll. 1–2): وصل في شرط", "context": "وصل في شرط", "option_A": "وصل في شرط", "option_B": "فصل في شرط"}, {"idx": 143, "locus_id": "FZ69-70-143", "bab": "69", "page": "525", "konya_ref": "Evkaf Müzesi 1850–1852, f. 155v (spread-157_R, l. 10): فكان اعتباره", "context": "فكان اعتباره", "option_A": "كان اعتباره", "option_B": "فكان اعتباره"}, {"idx": 144, "locus_id": "FZ69-70-144", "bab": "69", "page": "526", "konya_ref": "Evkaf Müzesi 1850, vol. 7, f. 158r (spread-159_L, l. 4): فيعاود", "context": "فيعاود", "option_A": "فيعاود", "option_B": "فيعاد"}, {"idx": 145, "locus_id": "FZ69-70-145", "bab": "70", "page": "591", "konya_ref": "Evkaf Müzesi 1852–1853, f. 147r (spread-148_R, l. 2): وصل", "context": "وصل", "option_A": "وصل", "option_B": "فصل"}, {"idx": 146, "locus_id": "FZ69-70-146", "bab": "70", "page": "577", "konya_ref": "Evkaf Müzesi 1852–1853, f. 116r (spread-116_L, l. 12–13): عنه تلميذ مسالة", "context": "عنه تلميذ مسألة", "option_A": "عنه تلميذه مسألة", "option_B": "عنه تلميذ مسألة"}, {"idx": 147, "locus_id": "FZ69-70-147", "bab": "69", "page": "459", "konya_ref": "Evkaf Müzesi 1850–1852, vol. 7, f. 6r (spread-007_L, l. 9): اثنان", "context": "اثنان", "option_A": "ثنتان", "option_B": "اثنان"}, {"idx": 148, "locus_id": "FZ69-70-148", "bab": "70", "page": "548", "konya_ref": "Evkaf Müzesi 1852–1853, spread-050_R, l. 6: منه", "context": "منه", "option_A": "منه", "option_B": "CHOSEN"}, {"idx": 149, "locus_id": "FZ69-70-149", "bab": "70", "page": "558", "konya_ref": "Evkaf Müzesi 1852–1853, f. 72r (spread-072_L, l. 4): المريض — Zoomed strip spread-072_L_to", "context": "المريض", "option_A": "CHOSEN", "option_B": "المريض"}, {"idx": 150, "locus_id": "FZ69-70-150", "bab": "69", "page": "544", "konya_ref": "Evkaf Müzesi 1850–1852, f. 39v (spread-040_R, l. 16): لم تجزه صلاته", "context": "لم تجزه صلاته", "option_A": "لم تجزه صلاته", "option_B": "لم تجز صلاته"}]</script>
+<script id="packet-meta" type="application/json">{"sha256_blind_csv": "b52da223f540d2aa1307a8ac1ad2baae592988a708e4cb68d5cdc47d958c69ca", "frozen_sample_size": 150, "by_bab": {"69": 111, "70": 39}, "created_utc": "2026-12-21T12:27:11Z", "source_tranches": "r2_t01..r2_t09 (Vols 6-8, Babs 69-70 - untouched by training, tuning, or Vol 5 monitoring)"}</script>
+<script>
+(() => {
+  "use strict";
+  const PACKET = JSON.parse(document.getElementById("packet-data").textContent);
+  const META = JSON.parse(document.getElementById("packet-meta").textContent);
+  const LAST_EMAIL_KEY = "futuhat_blind_grading_last_email_v1";
+  const STORE_PREFIX = "futuhat_blind_grading_session_v1:";
+  const SPECIAL_LABELS = new Set(["CHOSEN", "OTHER", "PRINT_1911", "ABSTAIN"]);
+
+  document.getElementById("sha-display").textContent =
+    META.sha256_blind_csv.slice(0, 14) + "…" + META.sha256_blind_csv.slice(-10);
+
+  let state = {
+    scholar: null, // { name, email, affil, startedUtc }
+    grades: {},    // locus_id -> { choice, notes, updatedUtc }
+    filter: "all",
+    cursorId: PACKET[0].locus_id,
+  };
+
+  function normEmail(e) { return String(e || "").trim().toLowerCase(); }
+  function storeKey(email) { return STORE_PREFIX + normEmail(email); }
+
+  function loadSession(email) {
+    try {
+      const raw = localStorage.getItem(storeKey(email));
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function saveSession() {
+    if (!state.scholar) return;
+    const payload = {
+      packet_sha256: META.sha256_blind_csv,
+      scholar: state.scholar,
+      grades: state.grades,
+      savedUtc: new Date().toISOString(),
+    };
+    try {
+      localStorage.setItem(storeKey(state.scholar.email), JSON.stringify(payload));
+      localStorage.setItem(LAST_EMAIL_KEY, state.scholar.email);
+      const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("stat-saved").textContent = `Autosaved locally at ${ts}`;
+    } catch {
+      document.getElementById("stat-saved").textContent = "Browser storage full — please export CSV/JSON";
+    }
+  }
+
+  function filteredRows() {
+    if (state.filter === "bab69") return PACKET.filter(r => r.bab === "69");
+    if (state.filter === "bab70") return PACKET.filter(r => r.bab === "70");
+    if (state.filter === "ungraded") return PACKET.filter(r => !(state.grades[r.locus_id]?.choice));
+    if (state.filter === "flagged") {
+      return PACKET.filter(r => {
+        const c = state.grades[r.locus_id]?.choice;
+        return c === "OTHER" || c === "ABSTAIN";
+      });
+    }
+    return PACKET;
+  }
+
+  function updateProgress() {
+    let total = 0, a = 0, b = 0, o = 0, ab = 0;
+    for (const r of PACKET) {
+      const c = state.grades[r.locus_id]?.choice;
+      if (!c) continue;
+      total++;
+      if (c === "A") a++; else if (c === "B") b++; else if (c === "OTHER") o++; else if (c === "ABSTAIN") ab++;
+    }
+    const pct = Math.round((total / PACKET.length) * 100);
+    document.getElementById("progress-fill").style.width = `${pct}%`;
+    document.getElementById("progress-bar").setAttribute("aria-valuenow", String(total));
+    document.getElementById("stat-counts").textContent =
+      `${total} / ${PACKET.length} graded (${pct}%) · A:${a} · B:${b} · Other:${o} · Abstain:${ab}`;
+  }
+
+  function renderOption(elText, elSub, value) {
+    if (SPECIAL_LABELS.has(value)) {
+      elText.textContent = value;
+      elText.className = "opt-reading--tag";
+      elSub.textContent = "Legacy label in frozen CSV — check folio ref/context, or pick Other / Abstain.";
+    } else {
+      elText.textContent = value || "—";
+      elText.className = "opt-reading";
+      elSub.textContent = "";
+    }
+  }
+
+  function renderJumpGrid(rows) {
+    const grid = document.getElementById("jump-grid");
+    grid.innerHTML = "";
+    for (const r of rows) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const c = state.grades[r.locus_id]?.choice;
+      let cls = "jbtn";
+      if (c === "A") cls += " jbtn--done-a";
+      else if (c === "B") cls += " jbtn--done-b";
+      else if (c === "OTHER") cls += " jbtn--done-other";
+      else if (c === "ABSTAIN") cls += " jbtn--done-abstain";
+      if (r.locus_id === state.cursorId) cls += " jbtn--current";
+      btn.className = cls;
+      btn.textContent = String(r.idx);
+      btn.title = `${r.locus_id} (Bāb ${r.bab}, p.${r.page})${c ? " — " + c : " — ungraded"}`;
+      btn.addEventListener("click", () => {
+        persistNotesOnly();
+        state.cursorId = r.locus_id;
+        renderWorkspace();
+      });
+      grid.appendChild(btn);
+    }
+  }
+
+  function renderReviewTable() {
+    const tbody = document.getElementById("review-tbody");
+    tbody.innerHTML = "";
+    for (const r of PACKET) {
+      const g = state.grades[r.locus_id] || {};
+      const tr = document.createElement("tr");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn--small";
+      btn.textContent = r.locus_id;
+      btn.addEventListener("click", () => {
+        state.filter = "all";
+        state.cursorId = r.locus_id;
+        syncTabs();
+        renderWorkspace();
+      });
+      const tdId = document.createElement("td"); tdId.appendChild(btn); tr.appendChild(tdId);
+      const tdBab = document.createElement("td"); tdBab.textContent = r.bab; tr.appendChild(tdBab);
+      const tdPg = document.createElement("td"); tdPg.textContent = r.page; tr.appendChild(tdPg);
+      const tdA = document.createElement("td"); tdA.className = "ar-inline"; tdA.textContent = r.option_A; tr.appendChild(tdA);
+      const tdB = document.createElement("td"); tdB.className = "ar-inline"; tdB.textContent = r.option_B; tr.appendChild(tdB);
+      const tdC = document.createElement("td"); tdC.textContent = g.choice || "—"; tdC.style.fontWeight = g.choice ? "700" : "400"; tr.appendChild(tdC);
+      const tdN = document.createElement("td"); tdN.textContent = g.notes || ""; tr.appendChild(tdN);
+      tbody.appendChild(tr);
+    }
+  }
+
+  function syncTabs() {
+    document.querySelectorAll('.tablist [role="tab"]').forEach(t => {
+      t.setAttribute("aria-selected", String(t.dataset.filter === state.filter));
+    });
+  }
+
+  function renderWorkspace() {
+    updateProgress();
+    const isReview = state.filter === "review";
+    document.getElementById("grading-panel").classList.toggle("hidden", isReview);
+    document.getElementById("review-panel").classList.toggle("hidden", !isReview);
+    if (isReview) {
+      renderReviewTable();
+      return;
+    }
+
+    const rows = filteredRows();
+    if (!rows.length) {
+      document.getElementById("loc-id").textContent = "—";
+      document.getElementById("loc-bab").textContent = "No matching loci in this filter";
+      document.getElementById("loc-page").textContent = "";
+      document.getElementById("loc-pos").textContent = "0 items";
+      document.getElementById("loc-ref").textContent = "Switch filter tab above to view more loci.";
+      document.getElementById("loc-context").textContent = "";
+      document.getElementById("jump-grid").innerHTML = "";
+      return;
+    }
+    let idx = rows.findIndex(r => r.locus_id === state.cursorId);
+    if (idx === -1) { idx = 0; state.cursorId = rows[0].locus_id; }
+    const row = rows[idx];
+
+    document.getElementById("loc-id").textContent = row.locus_id;
+    document.getElementById("loc-bab").textContent = `Bāb ${row.bab}`;
+    document.getElementById("loc-page").textContent = `Page ${row.page}`;
+    document.getElementById("loc-pos").textContent = `Item ${idx + 1} of ${rows.length} (Packet #${row.idx}/150)`;
+    document.getElementById("loc-ref").textContent = row.konya_ref;
+    document.getElementById("loc-context").textContent = row.context || "—";
+
+    renderOption(document.getElementById("opt-a-text"), document.getElementById("opt-a-sub"), row.option_A);
+    renderOption(document.getElementById("opt-b-text"), document.getElementById("opt-b-sub"), row.option_B);
+
+    const g = state.grades[row.locus_id] || {};
+    document.querySelectorAll('input[name="choice"]').forEach(inp => {
+      inp.checked = (inp.value === g.choice);
+    });
+    document.getElementById("scholar-notes").value = g.notes || "";
+    document.getElementById("btn-prev").disabled = idx === 0;
+    document.getElementById("btn-next").textContent = idx === rows.length - 1 ? "Save (Last in View)" : "Save & Next →";
+    renderJumpGrid(rows);
+  }
+
+  function persistNotesOnly() {
+    if (!state.cursorId) return;
+    const notes = document.getElementById("scholar-notes").value.trim();
+    const cur = state.grades[state.cursorId];
+    if (cur) {
+      if (cur.notes !== notes) {
+        cur.notes = notes;
+        cur.updatedUtc = new Date().toISOString();
+        saveSession();
+      }
+    } else if (notes) {
+      state.grades[state.cursorId] = { choice: "", notes, updatedUtc: new Date().toISOString() };
+      saveSession();
+    }
+  }
+
+  function setChoice(choice) {
+    const notes = document.getElementById("scholar-notes").value.trim();
+    state.grades[state.cursorId] = { choice, notes, updatedUtc: new Date().toISOString() };
+    saveSession();
+    updateProgress();
+    const rows = filteredRows();
+    renderJumpGrid(rows);
+  }
+
+  function moveBy(delta) {
+    persistNotesOnly();
+    const rows = filteredRows();
+    if (!rows.length) return;
+    const idx = rows.findIndex(r => r.locus_id === state.cursorId);
+    const nextIdx = Math.min(rows.length - 1, Math.max(0, (idx === -1 ? 0 : idx) + delta));
+    state.cursorId = rows[nextIdx].locus_id;
+    renderWorkspace();
+  }
+
+  function csvEscape(v) {
+    const s = String(v ?? "");
+    return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  }
+
+  function buildGradedCsv() {
+    const header = ["locus_id","bab","page","konya_ref","context","option_A","option_B","scholar_choice_A_B_OTHER_ABSTAIN","scholar_notes"];
+    const lines = [header.join(",")];
+    for (const r of PACKET) {
+      const g = state.grades[r.locus_id] || {};
+      lines.push([
+        r.locus_id, r.bab, r.page, r.konya_ref, r.context, r.option_A, r.option_B,
+        g.choice || "", g.notes || ""
+      ].map(csvEscape).join(","));
+    }
+    return "\ufeff" + lines.join("\r\n") + "\r\n";
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function enterWorkspace(scholar, existing) {
+    state.scholar = scholar;
+    state.grades = existing?.grades || {};
+    state.filter = "all";
+    const firstUngraded = PACKET.find(r => !(state.grades[r.locus_id]?.choice));
+    state.cursorId = (firstUngraded || PACKET[0]).locus_id;
+
+    document.getElementById("ws-name").textContent = scholar.name;
+    document.getElementById("ws-email").textContent = scholar.email;
+    document.getElementById("ws-affil-wrap").textContent = scholar.affil ? ` · ${scholar.affil}` : "";
+    document.getElementById("view-signin").classList.add("hidden");
+    document.getElementById("view-workspace").classList.remove("hidden");
+    saveSession();
+    syncTabs();
+    renderWorkspace();
+  }
+
+  // Sign-in form validation (blur + submit, clear on input)
+  const nameInp = document.getElementById("scholar-name");
+  const emailInp = document.getElementById("scholar-email");
+  const errName = document.getElementById("err-name");
+  const errEmail = document.getElementById("err-email");
+
+  function validateName() {
+    const ok = nameInp.value.trim().length >= 2;
+    nameInp.setAttribute("aria-invalid", ok ? "false" : "true");
+    errName.textContent = ok ? "" : "Please enter your full name.";
+    return ok;
+  }
+  function validateEmail() {
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInp.value.trim());
+    emailInp.setAttribute("aria-invalid", ok ? "false" : "true");
+    errEmail.textContent = ok ? "" : "Please enter a valid email address.";
+    return ok;
+  }
+  nameInp.addEventListener("blur", () => { if (nameInp.value) validateName(); });
+  nameInp.addEventListener("input", () => { nameInp.setAttribute("aria-invalid", "false"); errName.textContent = ""; });
+  emailInp.addEventListener("blur", () => { if (emailInp.value) validateEmail(); });
+  emailInp.addEventListener("input", () => { emailInp.setAttribute("aria-invalid", "false"); errEmail.textContent = ""; });
+
+  document.getElementById("signin-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const okN = validateName(), okE = validateEmail();
+    if (!okN) { nameInp.focus(); return; }
+    if (!okE) { emailInp.focus(); return; }
+    const email = normEmail(emailInp.value);
+    const prev = loadSession(email);
+    enterWorkspace({
+      name: nameInp.value.trim(),
+      email,
+      affil: document.getElementById("scholar-affil").value.trim(),
+      startedUtc: prev?.scholar?.startedUtc || new Date().toISOString(),
+    }, prev);
+  });
+
+  // Radio choices & notes
+  document.querySelectorAll('input[name="choice"]').forEach(inp => {
+    inp.addEventListener("change", () => setChoice(inp.value));
+  });
+  document.getElementById("scholar-notes").addEventListener("blur", persistNotesOnly);
+
+  document.getElementById("btn-prev").addEventListener("click", () => moveBy(-1));
+  document.getElementById("btn-next").addEventListener("click", () => moveBy(1));
+  document.getElementById("btn-next-ungraded").addEventListener("click", () => {
+    persistNotesOnly();
+    const curIdx = PACKET.findIndex(r => r.locus_id === state.cursorId);
+    const ordered = [...PACKET.slice(curIdx + 1), ...PACKET.slice(0, curIdx + 1)];
+    const nxt = ordered.find(r => !(state.grades[r.locus_id]?.choice));
+    if (nxt) {
+      state.filter = "all";
+      state.cursorId = nxt.locus_id;
+      syncTabs();
+      renderWorkspace();
+    } else {
+      alert("All 150 loci are graded! Click Export Graded CSV to download your completed file.");
+    }
+  });
+  document.getElementById("btn-clear-choice").addEventListener("click", () => {
+    delete state.grades[state.cursorId];
+    saveSession();
+    renderWorkspace();
+  });
+
+  // Filter tabs
+  document.querySelectorAll('.tablist [role="tab"]').forEach(tab => {
+    tab.addEventListener("click", () => {
+      persistNotesOnly();
+      state.filter = tab.dataset.filter;
+      syncTabs();
+      renderWorkspace();
+    });
+  });
+
+  // Export & sign-out
+  function slugEmail() { return (state.scholar?.email || "scholar").replace(/[^a-z0-9]+/gi, "_"); }
+  document.getElementById("btn-export-csv").addEventListener("click", () => {
+    persistNotesOnly();
+    downloadFile(`BLIND_SCHOLAR_GRADED_babs69_70_${slugEmail()}.csv`, buildGradedCsv(), "text/csv;charset=utf-8");
+  });
+  document.getElementById("btn-export-json").addEventListener("click", () => {
+    persistNotesOnly();
+    const payload = { packet_sha256: META.sha256_blind_csv, scholar: state.scholar, grades: state.grades, exportedUtc: new Date().toISOString() };
+    downloadFile(`blind_scholar_backup_${slugEmail()}.json`, JSON.stringify(payload, null, 2), "application/json");
+  });
+  document.getElementById("btn-mailto").addEventListener("click", () => {
+    persistNotesOnly();
+    const graded = Object.values(state.grades).filter(g => g.choice).length;
+    const subj = encodeURIComponent(`Blind Scholar Grading (Bābs 69–70) — ${state.scholar.name} (${graded}/150)`);
+    const body = encodeURIComponent(
+      `Dear Saqib,\n\nI have completed ${graded}/150 blind loci for al-Futūḥāt al-Makkiyya (Bābs 69–70, SHA-256 ${META.sha256_blind_csv.slice(0,12)}…).\n` +
+      `Scholar: ${state.scholar.name} <${state.scholar.email}>\n` +
+      `Affiliation: ${state.scholar.affil || "—"}\n\n` +
+      `Please find my exported BLIND_SCHOLAR_GRADED CSV attached.\n`
+    );
+    window.location.href = `mailto:?subject=${subj}&body=${body}`;
+  });
+  document.getElementById("btn-signout").addEventListener("click", () => {
+    persistNotesOnly();
+    state.scholar = null;
+    document.getElementById("view-workspace").classList.add("hidden");
+    document.getElementById("view-signin").classList.remove("hidden");
+  });
+
+  // Import saved JSON/CSV
+  document.getElementById("btn-import-trigger").addEventListener("click", () => {
+    document.getElementById("import-file").click();
+  });
+  document.getElementById("import-file").addEventListener("change", async ev => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const text = await file.text();
+    if (file.name.endsWith(".json")) {
+      const obj = JSON.parse(text);
+      if (obj.scholar && obj.grades) {
+        enterWorkspace(obj.scholar, obj);
+      } else { alert("Unrecognized JSON backup format."); }
+    } else {
+      // Minimal CSV parser for resuming exported CSV
+      const lines = text.replace(/^\ufeff/, "").split(/\r?\n/).filter(Boolean);
+      const parseLine = line => {
+        const out = []; let cur = "", inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (inQ) {
+            if (ch === '"' && line[i+1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else cur += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === ',') { out.push(cur); cur = ""; }
+            else cur += ch;
+          }
+        }
+        out.push(cur); return out;
+      };
+      const hdr = parseLine(lines[0]);
+      const iId = hdr.indexOf("locus_id");
+      const iCh = hdr.indexOf("scholar_choice_A_B_OTHER_ABSTAIN");
+      const iNt = hdr.indexOf("scholar_notes");
+      const grades = {};
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseLine(lines[i]);
+        const id = cols[iId], ch = (cols[iCh] || "").trim().toUpperCase(), nt = cols[iNt] || "";
+        if (id && (ch || nt)) grades[id] = { choice: ch, notes: nt, updatedUtc: new Date().toISOString() };
+      }
+      const em = normEmail(emailInp.value) || "resumed@scholar.local";
+      const nm = nameInp.value.trim() || "Resumed Scholar";
+      enterWorkspace({ name: nm, email: em, affil: document.getElementById("scholar-affil").value.trim(), startedUtc: new Date().toISOString() }, { grades });
+    }
+    ev.target.value = "";
+  });
+
+  // Keyboard shortcuts while grading (ignored inside text inputs)
+  document.addEventListener("keydown", ev => {
+    if (document.getElementById("view-workspace").classList.contains("hidden")) return;
+    if (state.filter === "review") return;
+    const tag = (ev.target?.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    const keyMap = { "1": "A", "a": "A", "A": "A", "2": "B", "b": "B", "B": "B", "3": "OTHER", "o": "OTHER", "O": "OTHER", "4": "ABSTAIN", "u": "ABSTAIN", "U": "ABSTAIN" };
+    if (keyMap[ev.key]) {
+      ev.preventDefault();
+      const val = keyMap[ev.key];
+      document.querySelector(`input[name="choice"][value="${val}"]`).checked = true;
+      setChoice(val);
+    } else if (ev.key === "ArrowRight") { ev.preventDefault(); moveBy(1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); moveBy(-1); }
+  });
+
+  // Pre-fill last used email on return visits
+  const last = localStorage.getItem(LAST_EMAIL_KEY);
+  if (last) {
+    const prev = loadSession(last);
+    if (prev?.scholar) {
+      nameInp.value = prev.scholar.name || "";
+      emailInp.value = prev.scholar.email || "";
+      document.getElementById("scholar-affil").value = prev.scholar.affil || "";
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -2035,16 +2035,17 @@ body {
 <div class="page-shell">
 <header class="site-header">
 <div class="header-meta">
-<p class="doc-eyebrow">Standalone HTML Edition (All 11 Live Tabs)</p>
+<p class="doc-eyebrow">Standalone HTML Edition · All 560 Chapters Complete (Waves 1–5)</p>
 <h1 class="site-title">When Two Editions Agree and the Autograph Disagrees</h1>
 <p class="header-author"><strong>Author:</strong> Saqib Safdar · <strong>Co-author:</strong> Gemini</p>
 <p class="header-sub">
-        Offline standalone edition built 2026-12-22 11:49 UTC
+        Updated 2026-12-24 UTC · <strong>152/0 promotions</strong> · <strong>+25,145 Arm V lines</strong> · <strong>14,245 disputes</strong> · <a href="scholar-grading/">Open Blind Scholar Grading Portal (Bābs 69–70, n=150) →</a>
 </p>
 </div>
 <div class="header-actions">
+<a class="btn btn--primary" href="scholar-grading/" style="text-decoration:none;">Blind Scholar Portal</a>
 <button class="btn" id="btn-print-current" type="button">Print Current Tab</button>
-<button class="btn btn--primary" id="btn-print-all" type="button">Print All 11 Tabs</button>
+<button class="btn" id="btn-print-all" type="button">Print All 11 Tabs</button>
 </div>
 </header>
 <div class="tablist-wrap">
@@ -2192,7 +2193,7 @@ body {
 <tr>
 <th scope="row"><button class="inline-link-btn" data-goto-tab="stage-3a-anti-groupthink-marl" type="button">Stage 3a</button><br/><span class="stage-tag">Anti-groupthink specialist debate</span></th>
 <td data-label="What I Tested &amp; Tuned">I gave four specialist seats locked private evidence cards under one shared Gemma 4 LoRA adapter, added a belief-shift bonus, and trained individual per-seat GRPO policy gradients across 3 seeds.</td>
-<td data-label="Verified Results &amp; What They Prove">Split-clue accuracy rose <strong>26–35%→92.2%</strong> and 26B GRPO hit <strong>93.3% ± 0.0%</strong> across 3 seeds on unseen Chs. 51–64 (<strong>+18.3 pts</strong> vs. Qwen3.8, &gt;3× fewer silent wrongs). <strong>This proves</strong> genuine RL breaks conformity reliably across seeds.</td>
+<td data-label="Verified Results &amp; What They Prove">Split-clue accuracy rose <strong>26–35%→92.2%</strong>; 26B GRPO Gen 3b hit <strong>93.3% ± 0.0%</strong> on Chs. 51–64 and <strong>74.5%</strong> on Bāb 1. Controlled 10-arm ablation (A1–A9, A7b) proved prompted MARL collapses (<strong>38.3% SW</strong>) while <strong>Shared-LoRA COMA-LOO (A6b)</strong> catches <strong>13/16</strong> unpointed vowel errors (vs. 2/16 ink+rules, 8/16 single-agent, 9/16 vote) and halves SW (<strong>15.0%→7.2%</strong>).</td>
 <td data-label="Project Gain">Breaks AI groupthink &amp; printed-book conformity.</td>
 </tr>
 <tr>
@@ -2204,14 +2205,14 @@ body {
 <tr>
 <th scope="row"><button class="inline-link-btn" data-goto-tab="stage-4-self-improvement-coach-m4" type="button">Stage 4</button><br/><span class="stage-tag">Gated self-training &amp; rollback</span></th>
 <td data-label="What I Tested &amp; Tuned">I tested triple-gated self-training (Arm V) against unfiltered retraining (Arm N), guarding every chapter promotion with Coach M4’s automatic rollback check on locked Volume 5.</td>
-<td data-label="Verified Results &amp; What They Prove">Arm V cut WER <strong>10.95%→9.88%</strong> while Arm N drifted, delivering <strong>78 consecutive promotions</strong>, <strong>0 rollbacks</strong>, and <strong>+7,008 lines</strong> through Ch. 107. <strong>This confirms</strong> verifier-gated adaptation scales across volumes without Model Collapse.</td>
+<td data-label="Verified Results &amp; What They Prove">Arm V cut WER <strong>10.95%→9.88%</strong> while Arm N drifted, delivering <strong>152 consecutive promotions</strong>, <strong>0 rollbacks</strong>, <strong>+25,145 Arm V lines</strong>, and <strong>14,095 Ring 2–4 disputes</strong> (+150 Copyist Vol. 9) across <strong>all 560 chapters</strong> (best Vol. 5 CER <strong>6.56%</strong>). Backward re-audit (121/121 tranches) clarified <strong>179 ABSTAIN→AUTO</strong> with <strong>0/150 flips</strong> on frozen Bābs 69–70.</td>
 <td data-label="Project Gain">Safe multi-volume adaptation without Model Collapse.</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="inline-actions">
-<button class="btn" data-goto-tab="results-and-tuning" type="button">Open Graphical Results &amp; Tuning Timeline (Bābs 1–107) →</button>
+<button class="btn" data-goto-tab="results-and-tuning" type="button">Open Final 560-Chapter Results, MARL Ablation &amp; Tuning Timeline →</button>
 </div>
 <h2>3. Ten-Pillar Proof Card (P1–P10) &amp; 38 Arabic Rules</h2>
 <p>Every disputed word produces a <em>taḥqīq</em> (<span class="ar" dir="rtl" lang="ar">تحقيق</span>) proof card guarded by Layer 5 (Coach M4 + blind audit).</p>
@@ -2843,12 +2844,51 @@ body {
 </tbody>
 </table>
 </div>
-<div aria-label="Honest backward re-run clarification" class="hard-warn-box results-note" role="note">
+<div aria-label="Final 560-chapter completion and MARL ablation summary" class="hard-warn-box results-note" role="note" style="border-color:#8cc4aa;background:#eef8f2;">
 <div class="hard-warn-box__item">
-<strong>Did Wave 2 re-run backward over Bābs 1–68 discrepancies?</strong> Strictly speaking, <strong>Wave 2’s CRNN has not been re-run backward over Bābs 1–68</strong> because Volume 5 CER already plateaued at 6.75%–6.93% by Bāb 45 on the same 1238 CE author’s hand. What <em>did</em> run backward was the <strong>Bābs 3–50 GRPO + Zero-Play reasoning model</strong> re-evaluated on Bāb 1 (lifting accuracy from 47%–50% free-form up to 73.5% ± 2.4%, best 76.5%, catching 15/18 shared print errors).
+<strong>UPDATE (24 Dec 2026) — Full 560-Chapter Run 100% Complete:</strong> Waves 1–5 finished with <strong>152 consecutive promotions / 0 rollbacks</strong>, <strong>+25,145 verified Arm V Konya lines</strong>, and <strong>14,095 Ring 2–4 dispute spans</strong> (+150 Copyist Vol. 9 infer-only = <strong>14,245</strong>). Wave 3 (`10188158`): <strong>38/38 PROMOTE</strong>, +9,742 lines, best Vol. 5 CER <strong>6.56%</strong> (`r3_t34`), 51.9% Konya / 48.1% 1911 Print. Wave 4 (`10188160`): <strong>36/36 PROMOTE</strong>, +8,395 lines, best CER <strong>6.60%</strong> (`r4_t10`), final post-hub auto-accept <strong>98.95%</strong> (5,271/5,327; abstentions cut <strong>59%</strong> from 137→56), 51.5% Konya / 48.5% 1911 Print.
   </div>
 <div class="hard-warn-box__item">
-<strong>Next slow-loop trigger:</strong> Wave 2 just crossed <strong>3,228 accumulated disputes</strong>, which meets the ~2,000–3,000 dispute threshold for training <strong>GRPO Generation 3</strong> and re-calibrating CRC if the optional 560-chapter extension proceeds.
+<strong>Post-Freeze Backward Re-Audit (`10191316`, 121/121 tranches, 0 training updates):</strong> Across <strong>9,756 earlier spans</strong>, the final frozen Wave-4 CRNN clarified <strong>179 ABSTAIN → AUTO</strong> (23 W1 dev, 4 W1 held-out, 54 W2, 1 frozen-150 readonly, 97 W3), cautioned <strong>80 AUTO → ABSTAIN</strong>, and flipped <strong>104 AUTO calls</strong> (<strong>0/150 flips</strong> on SHA-256-locked Bābs 69–70!).
+  </div>
+</div>
+<h2>Final Full-560 Wave Ledger (Waves 1–5)</h2>
+<div aria-label="Full 560-chapter wave ledger" class="table-wrapper" role="region" tabindex="0">
+<table class="data-table">
+<thead><tr><th scope="col">Wave</th><th scope="col">Volumes &amp; Chapters</th><th scope="col">Promotions / Rollbacks</th><th scope="col">Arm V Lines</th><th scope="col">Disputes (Post-Hub Auto %)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wave 1</th><td data-label="Volumes &amp; Chapters">Vols. 1–4 (Bābs 0–64)</td><td data-label="Promotions / Rollbacks"><strong>57 / 0</strong></td><td data-label="Arm V Lines">+1,879</td><td data-label="Disputes">—</td></tr>
+<tr><th scope="row">Wave 2</th><td data-label="Volumes &amp; Chapters">Vols. 6–8, 10–13 (Bābs 69–107)</td><td data-label="Promotions / Rollbacks"><strong>21 / 0</strong></td><td data-label="Arm V Lines">+5,129</td><td data-label="Disputes">3,228 (84.7% auto)</td></tr>
+<tr><th scope="row">Wave 3</th><td data-label="Volumes &amp; Chapters">Vols. 14–24 (Bābs 108–362, 3→2 at Ch. 161/162)</td><td data-label="Promotions / Rollbacks"><strong>38 / 0</strong></td><td data-label="Arm V Lines">+9,742</td><td data-label="Disputes">5,540 (<strong>97.85%</strong> auto, margin 0.3966)</td></tr>
+<tr><th scope="row">Wave 4</th><td data-label="Volumes &amp; Chapters">Vols. 25–37 (Bābs 363–560, 2-witness)</td><td data-label="Promotions / Rollbacks"><strong>36 / 0</strong></td><td data-label="Arm V Lines">+8,395</td><td data-label="Disputes">5,327 (<strong>98.95%</strong> auto, margin 0.3993)</td></tr>
+<tr><th scope="row">Wave 5</th><td data-label="Volumes &amp; Chapters">Vol. 9 Copyist (quarantined infer-only)</td><td data-label="Promotions / Rollbacks">0 / 0 (frozen)</td><td data-label="Arm V Lines">0</td><td data-label="Disputes">150 (98.67% auto, marl_live=0)</td></tr>
+<tr><th scope="row">Total</th><td data-label="Volumes &amp; Chapters"><strong>All 560 Chapters Complete</strong></td><td data-label="Promotions / Rollbacks"><strong>152 / 0</strong></td><td data-label="Arm V Lines"><strong>+25,145</strong></td><td data-label="Disputes"><strong>14,245</strong> (14,095 R2–R4 + 150 Vol. 9)</td></tr>
+</tbody>
+</table>
+</div>
+<h2>MARL Novelty &amp; Causal Isolation Ablation (A1–A9, A7b — Calder H200)</h2>
+<p>Controlled 3-seed comparison (Jobs <code>1325068</code>, <code>1326321</code>, <code>1328222</code>) isolating prompting vs. voting vs. outcome-only RL vs. <strong>COMA-LOO counterfactual credit</strong> vs. Multi-LoRA vs. the <strong>Epistemic Ink-Entropy Gate</strong>:</p>
+<div aria-label="MARL novelty ablation A1 to A9 and A7b" class="table-wrapper" role="region" tabindex="0">
+<table class="data-table">
+<thead><tr><th scope="col">Arm</th><th scope="col">Method</th><th scope="col">Bābs 51–64 (SW)</th><th scope="col">Bāb 1 Exact (Vowels)</th><th scope="col">W1 ABSTAIN</th></tr></thead>
+<tbody>
+<tr><th scope="row">A1</th><td data-label="Method">Ink + Grammar Only (no LLM)</td><td data-label="Bābs 51–64">35.0% (16.7%)</td><td data-label="Bāb 1">52.9% (2/16)</td><td data-label="W1 ABSTAIN">0.0%</td></tr>
+<tr><th scope="row">A2</th><td data-label="Method">Single-Agent 26B (all 4 cards)</td><td data-label="Bābs 51–64">85.0% (15.0%)</td><td data-label="Bāb 1">70.6% (8/16)</td><td data-label="W1 ABSTAIN">46.3%</td></tr>
+<tr><th scope="row">A3</th><td data-label="Method">Majority Vote (N=4, no debate)</td><td data-label="Bābs 51–64">86.7% (11.7%)</td><td data-label="Bāb 1">73.5% (9/16)</td><td data-label="W1 ABSTAIN">43.9%</td></tr>
+<tr><th scope="row">A4</th><td data-label="Method">Prompted 4-Seat MARL (no RL)</td><td data-label="Bābs 51–64">61.7% (<strong>38.3%</strong>)</td><td data-label="Bāb 1">55.9% (3/16)</td><td data-label="W1 ABSTAIN">29.3%</td></tr>
+<tr><th scope="row">A5</th><td data-label="Method">A4 + Dissent-Veto</td><td data-label="Bābs 51–64">55.0% (13.3%)</td><td data-label="Bāb 1">55.9% (3/16)</td><td data-label="W1 ABSTAIN">14.6%</td></tr>
+<tr><th scope="row">A6a</th><td data-label="Method">Shared-LoRA GRPO (Outcome-Only)</td><td data-label="Bābs 51–64">86.1% (7.2%)</td><td data-label="Bāb 1">68.6% (12/16)</td><td data-label="W1 ABSTAIN">51.2%</td></tr>
+<tr><th scope="row">A6b 🏆</th><td data-label="Method"><strong>Shared-LoRA GRPO + COMA-LOO</strong></td><td data-label="Bābs 51–64"><strong>86.1% (7.2%)</strong></td><td data-label="Bāb 1"><strong>72.6% (13/16 all seeds)</strong></td><td data-label="W1 ABSTAIN"><strong>52.0%</strong></td></tr>
+<tr><th scope="row">A7 / A7b</th><td data-label="Method">4-Adapter Multi-LoRA (60 → 240 steps)</td><td data-label="Bābs 51–64">60.6% → 81.7% (7.2%)</td><td data-label="Bāb 1">62.7% → 72.6% (12.3/16)</td><td data-label="W1 ABSTAIN">11.4% → 23.6%</td></tr>
+<tr><th scope="row">A9</th><td data-label="Method"><strong>A6b + Epistemic Ink-Entropy Gate (τ=0.14)</strong></td><td data-label="Bābs 51–64">81.7% (8.9%)</td><td data-label="Bāb 1">70.6% (12.7/16)</td><td data-label="W1 ABSTAIN"><strong>43.1%</strong> (vs 0% static)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Adversarial Sharp-Ink Safety-Cliff Proof (H<sub>ink</sub> &lt; 0.50, n=28):</strong> Under a 100%-wrong adversarial MARL attack (veto disabled), <strong>A9 locks w<sub>marl</sub> = 0.15 identically to static</strong> (<strong>75.0% acc / 25.0% SW</strong>) vs. naive ungated w<sub>marl</sub> = 0.50's total collapse (<strong>0.0% acc / 100.0% SW</strong>). When ink is unpointed-identical (H<sub>ink</sub> ≥ 0.50, n=32), clean accuracy jumps <strong>81.25% → 89.58% (+8.33 pp)</strong>. <em>Current slow-loop champion:</em> <strong>GRPO Gen 3b</strong> (93.33% Chs. 51–64, 74.50% Bāb 1); <strong>GRPO Gen 4</strong> (Job <code>1329470</code>, 5,914 consensus spans) is queued on Calder H200.</p>
+<p class="inline-actions"><a class="btn btn--primary" href="scholar-grading/" style="text-decoration:none;">Open Blind Scholar Grading Portal (Bābs 69–70, n=150) →</a></p>
+<div aria-label="Original Bābs 1-107 note" class="hard-warn-box results-note" role="note">
+<div class="hard-warn-box__item">
+<strong>Historical Note (Wave 1–2 Snapshot Below):</strong> The SVG timeline immediately below captures the original Bābs 1–107 baseline snapshot; the tables above add the completed full 560-chapter Waves 3–5 run, 121/121 Backward Re-Audit, and MARL novelty ablations (A1–A9, A7b).
   </div>
 </div>
 <section aria-label="Scientific validation check" class="qa-section">
